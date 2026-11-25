@@ -12,7 +12,7 @@ W, H = 900, 260
 P = 4  # size of one "pixel"
 
 NIGHT = ["#05061a", "#080824", "#0c0a2c", "#120b33", "#190b33", "#220a2e", "#2c0826", "#36071c"]
-SKY = ["#070b18", "#0a0f20", "#0c1226", "#0e152c", "#111833", "#141b39"]
+CARD = "#120b33"  # headers and cards, matches a band of NIGHT
 RED, BLUE, INK = "#e62429", "#1e4fd8", "#05070f"
 TEXT, SUB = "#eef1ff", "#8e9bd0"
 
@@ -273,7 +273,7 @@ def header(label):
     out += text(label, tx, ty, scale, TEXT)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-        f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="6" fill="{SKY[1]}"/>'
+        f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="6" fill="{CARD}"/>'
         f'{"".join(out)}</svg>\n'
     )
 
@@ -282,10 +282,10 @@ def card(title, desc, tags):
     w, h = 440, 120
     rnd = random.Random(title)
     font = 'font-family="ui-monospace,SFMono-Regular,Consolas,monospace"'
-    px = [rect(0, 0, w, h, SKY[1]), rect(0, 0, 4, h, RED)]
+    px = [rect(0, 0, w, h, CARD), rect(0, 0, 4, h, RED)]
     for _ in range(14):
         x, y = rnd.randrange(260, w - 8), rnd.randrange(6, 40)
-        px.append(rect(x - x % 2, y - y % 2, 2, 2, "#cfd8ff", ' opacity=".6"'))
+        px.append(rect(x - x % 2, y - y % 2, 2, 2, "#ffffff", ' opacity=".7"'))
     px += text(title, 23, 21, 3, RED)
     px += text(title, 20, 18, 3, TEXT)
     words = [f'<text x="20" y="{64 + i * 17}" fill="#c9d1d9" font-size="12.5" {font}>{ln}</text>'
