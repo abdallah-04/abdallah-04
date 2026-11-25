@@ -25,6 +25,7 @@ FONT = {
     'G': ["01111", "10000", "10000", "10011", "10001", "10001", "01111"],
     'H': ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
     'I': ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+    'J': ["00111", "00010", "00010", "00010", "00010", "10010", "01100"],
     'K': ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
     'L': ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
     'M': ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
@@ -86,8 +87,8 @@ LOGO = [
 
 PROJECTS = {
     "rafeeq": ("RAFEEQ",
-               "Mobile app with an Expo / React Native frontend and a Spring Boot + PostgreSQL API.",
-               "TypeScript · React Native · Spring Boot"),
+               "Educational platform connecting parents, teachers and schools for children with learning difficulties.",
+               "React Native · TypeScript · Strapi"),
     "sudoku": ("SUDOKU SOLVER",
                "Reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking.",
                "Python · OpenCV · OCR"),
@@ -217,7 +218,7 @@ def banner():
 
     # name + role
     out += ctext("ABDALLAH", 82, 7, TEXT, shadow=RED)
-    out += ctext("FRONTEND DEVELOPER / 42 STUDENT", 150, 3, SUB)
+    out += ctext("SOFTWARE ENGINEER / 42 AMMAN", 150, 3, SUB)
 
     style = (
         "<style>"
@@ -253,6 +254,25 @@ def divider():
     )
 
 
+HEADERS = ["ABOUT", "CURRENTLY", "PROJECTS", "STACK", "STATS", "CONTRIBUTIONS", "CONTACT"]
+
+
+def header(label):
+    h, pad, p, scale = 34, 10, 2, 3
+    lw, lh = len(LOGO[0]) * p, len(LOGO) * p
+    tx = pad + lw + 10
+    w = tx + text_width(label, scale) + scale + pad
+    ty = (h - 7 * scale) // 2
+    out = sprite(LOGO, pad, (h - lh) // 2, {"R": RED}, p=p)
+    out += text(label, tx + scale, ty + scale, scale, RED)
+    out += text(label, tx, ty, scale, TEXT)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="6" fill="{SKY[1]}"/>'
+        f'{"".join(out)}</svg>\n'
+    )
+
+
 def card(title, desc, tags):
     w, h = 440, 120
     rnd = random.Random(title)
@@ -283,4 +303,7 @@ if __name__ == "__main__":
     for slug, project in PROJECTS.items():
         with open(os.path.join(out_dir, f"project-{slug}.svg"), "w", encoding="utf-8") as f:
             f.write(card(*project))
-    print("wrote banner, divider and project cards to", out_dir)
+    for label in HEADERS:
+        with open(os.path.join(out_dir, f"h-{label.lower()}.svg"), "w") as f:
+            f.write(header(label))
+    print("wrote banner, divider, headers and project cards to", out_dir)
