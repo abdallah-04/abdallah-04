@@ -73,6 +73,7 @@ const abdallah = {
 
 <a href="mailto:abdullah8almufleh@gmail.com"><img src="https://img.shields.io/badge/Email-0b1020?style=for-the-badge&logo=gmail&logoColor=e62429" alt="Email"/></a>
 <a href="https://linktr.ee/abdallah_almufleh"><img src="https://img.shields.io/badge/Linktree-0b1020?style=for-the-badge&logo=linktree&logoColor=43e55e" alt="Linktree"/></a>
+<a href="https://www.linkedin.com/in/abdullah-al-mufleh"><img src="https://img.shields.io/badge/LinkedIn-0b1020?style=for-the-badge&logo=linkedin&logoColor=0a66c2" alt="LinkedIn"/></a>
 
 <br/><br/>
 <sub><i>With great power comes great responsibility.</i></sub>
