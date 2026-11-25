@@ -2,11 +2,20 @@
 
 <img src="./assets/banner.svg" width="100%" alt="Pixel Spider-Man hanging over a city at night"/>
 
+<sub><i>With great power comes great responsibility.</i></sub>
+
 </div>
 
 ### About
 
 Frontend developer and student at 42.
+
+### Projects
+
+<p>
+  <a href="https://github.com/abdallah-04/Rafeeq"><img src="./assets/project-rafeeq.svg" width="49%" alt="Rafeeq: mobile app with an Expo / React Native frontend and a Spring Boot + PostgreSQL API"/></a>
+  <a href="https://github.com/abdallah-04/solving_Sudoku_Image"><img src="./assets/project-sudoku.svg" width="49%" alt="Sudoku Solver: reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking"/></a>
+</p>
 
 ### Stack
 

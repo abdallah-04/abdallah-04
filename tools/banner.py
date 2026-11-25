@@ -1,10 +1,12 @@
-"""Generates the pixel-art banner and divider for the GitHub profile.
+"""Generates the pixel-art banner, divider and project cards for the GitHub profile.
 
 Usage: python tools/banner.py assets
 """
 import os
+import math
 import random
 import sys
+import textwrap
 
 W, H = 900, 260
 P = 4  # size of one "pixel"
@@ -16,19 +18,27 @@ TEXT, SUB = "#eef1ff", "#8e9bd0"
 FONT = {
     'A': ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     'B': ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    'C': ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
     'D': ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
     'E': ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     'F': ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    'G': ["01111", "10000", "10000", "10011", "10001", "10001", "01111"],
     'H': ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    'I': ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+    'K': ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
     'L': ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    'M': ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
     'N': ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
     'O': ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
     'P': ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    'Q': ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
     'R': ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
     'S': ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
     'T': ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     'U': ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
     'V': ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+    'W': ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+    'Y': ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     '4': ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
     '2': ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
     '/': ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
@@ -61,6 +71,28 @@ SPIDEY = [
 ]
 SPIDEY_COLORS = {"K": INK, "R": RED, "B": BLUE, "W": "#ffffff"}
 
+# Spider emblem from the suit, used on the divider.
+LOGO = [
+    "R.........R",
+    ".R...R...R.",
+    "..R.RRR.R..",
+    "RR.RRRRR.RR",
+    "...RRRRR...",
+    "RR.RRRRR.RR",
+    "..R.RRR.R..",
+    ".R..RRR..R.",
+    "R....R....R",
+]
+
+PROJECTS = {
+    "rafeeq": ("RAFEEQ",
+               "Mobile app with an Expo / React Native frontend and a Spring Boot + PostgreSQL API.",
+               "TypeScript · React Native · Spring Boot"),
+    "sudoku": ("SUDOKU SOLVER",
+               "Reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking.",
+               "Python · OpenCV · OCR"),
+}
+
 
 def rect(x, y, w, h, fill, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"{extra}/>'
@@ -91,6 +123,37 @@ def sprite(rows, x, y, colors, p=P):
             for r, row in enumerate(rows) for c, ch in enumerate(row) if ch in colors]
 
 
+def line(x0, y0, x1, y1, p, fill, extra=""):
+    """Pixel line on a p-sized grid (Bresenham)."""
+    x0, y0, x1, y1 = x0 // p, y0 // p, x1 // p, y1 // p
+    dx, dy = abs(x1 - x0), -abs(y1 - y0)
+    sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+    err, out = dx + dy, []
+    while True:
+        out.append(rect(x0 * p, y0 * p, p, p, fill, extra))
+        if x0 == x1 and y0 == y1:
+            return out
+        e2 = 2 * err
+        if e2 >= dy:
+            err += dy
+            x0 += sx
+        if e2 <= dx:
+            err += dx
+            y0 += sy
+
+
+def corner_web():
+    angles = [math.radians(a) for a in (10, 30, 50, 70, 88)]
+    out = []
+    for a in angles:
+        out += line(0, 0, int(150 * math.cos(a)), int(130 * math.sin(a)), 2, "#d9def5", ' opacity=".35"')
+    for r in (40, 80, 120):
+        pts = [(int(r * math.cos(a)), int(r * .87 * math.sin(a))) for a in angles]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            out += line(x0, y0, x1, y1, 2, "#d9def5", ' opacity=".25"')
+    return out
+
+
 def banner():
     rnd = random.Random(42)
     out = []
@@ -103,6 +166,8 @@ def banner():
     for _ in range(46):
         x, y = rnd.randrange(0, W // P) * P, rnd.randrange(0, 170 // P) * P
         if x > 720 and y < 110:  # keep the moon area clear
+            continue
+        if x < 160 and y < 140:  # keep the web clear
             continue
         if 150 < x < 750 and 70 < y < 180:  # keep the text clear
             continue
@@ -133,6 +198,8 @@ def banner():
                     out.append(rect(wx, wy, P, P, "#f5c84b", ' opacity=".7"'))
         x += bw
 
+    out += corner_web()
+
     # Spider-Man hanging from a web line, swaying gently
     sx, drop = 64, 96
     hang = list(reversed(SPIDEY))
@@ -140,6 +207,12 @@ def banner():
     out.append('<g class="sway">')
     out.append(rect(web_x, 0, 2, drop, "#d9def5", ' opacity=".8"'))
     out += sprite(hang, sx, drop, SPIDEY_COLORS)
+    # spider-sense: short lines around the head that flash now and then
+    out.append('<g class="sense">')
+    for cx, cy in [(-2, 12), (-3, 11), (-2, 16), (-3, 16), (-2, 20), (-3, 21),
+                   (14, 12), (15, 11), (14, 16), (15, 16), (14, 20), (15, 21)]:
+        out.append(rect(sx + cx * P, drop + cy * P, P, P, "#ffffff"))
+    out.append("</g>")
     out.append("</g>")
 
     # name + role
@@ -155,6 +228,8 @@ def banner():
         f".sway{{transform-box:view-box;transform-origin:{web_x + 1}px 0;"
         "animation:sway 5s ease-in-out infinite}"
         "@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}"
+        ".sense{opacity:0;animation:sense 6s steps(1) infinite}"
+        "@keyframes sense{0%,80%{opacity:0}82%,96%{opacity:1}}"
         "</style>"
     )
     return (
@@ -166,13 +241,35 @@ def banner():
 
 
 def divider():
-    h = 20
-    out = [rect(0, h // 2 - 1, W, 2, "#2a3358")]
-    tiny = ["K.K.K", ".KRK.", "KRRRK", ".KRK.", "K.K.K"]
-    out += sprite(tiny, W // 2 - 5 * 2, h // 2 - 5, {"K": "#8e9bd0", "R": RED}, p=2)
+    h, p = 24, 2
+    lw, lh = len(LOGO[0]) * p, len(LOGO) * p
+    gap = lw // 2 + 10
+    out = [rect(0, h // 2 - 1, W // 2 - gap, 2, "#2a3358"),
+           rect(W // 2 + gap, h // 2 - 1, W // 2 - gap, 2, "#2a3358")]
+    out += sprite(LOGO, (W - lw) // 2, (h - lh) // 2, {"R": RED}, p=p)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" width="{W}" height="{h}" '
         f'shape-rendering="crispEdges">{"".join(out)}</svg>\n'
+    )
+
+
+def card(title, desc, tags):
+    w, h = 440, 120
+    rnd = random.Random(title)
+    font = 'font-family="ui-monospace,SFMono-Regular,Consolas,monospace"'
+    px = [rect(0, 0, w, h, SKY[1]), rect(0, 0, 4, h, RED)]
+    for _ in range(14):
+        x, y = rnd.randrange(260, w - 8), rnd.randrange(6, 40)
+        px.append(rect(x - x % 2, y - y % 2, 2, 2, "#cfd8ff", ' opacity=".6"'))
+    px += text(title, 23, 21, 3, RED)
+    px += text(title, 20, 18, 3, TEXT)
+    words = [f'<text x="20" y="{64 + i * 17}" fill="#c9d1d9" font-size="12.5" {font}>{ln}</text>'
+             for i, ln in enumerate(textwrap.wrap(desc, 52))]
+    words.append(f'<text x="20" y="{h - 14}" fill="{SUB}" font-size="11" {font}>{tags}</text>')
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+        f'<clipPath id="c"><rect width="{w}" height="{h}" rx="10"/></clipPath>'
+        f'<g clip-path="url(#c)"><g shape-rendering="crispEdges">{"".join(px)}</g>{"".join(words)}</g></svg>\n'
     )
 
 
@@ -183,4 +280,7 @@ if __name__ == "__main__":
         f.write(banner())
     with open(os.path.join(out_dir, "divider.svg"), "w") as f:
         f.write(divider())
-    print("wrote banner.svg and divider.svg to", out_dir)
+    for slug, project in PROJECTS.items():
+        with open(os.path.join(out_dir, f"project-{slug}.svg"), "w", encoding="utf-8") as f:
+            f.write(card(*project))
+    print("wrote banner, divider and project cards to", out_dir)
