@@ -11,6 +11,7 @@ import textwrap
 W, H = 900, 260
 P = 4  # size of one "pixel"
 
+NIGHT = ["#05061a", "#080824", "#0c0a2c", "#120b33", "#190b33", "#220a2e", "#2c0826", "#36071c"]
 SKY = ["#070b18", "#0a0f20", "#0c1226", "#0e152c", "#111833", "#141b39"]
 RED, BLUE, INK = "#e62429", "#1e4fd8", "#05070f"
 TEXT, SUB = "#eef1ff", "#8e9bd0"
@@ -159,8 +160,8 @@ def banner():
     rnd = random.Random(42)
     out = []
 
-    band = H // len(SKY) + 1
-    for i, col in enumerate(SKY):
+    band = H // len(NIGHT) + 1
+    for i, col in enumerate(NIGHT):
         out.append(rect(0, i * band, W, band, col))
 
     # stars
@@ -173,9 +174,8 @@ def banner():
         if 150 < x < 750 and 70 < y < 180:  # keep the text clear
             continue
         size = P if rnd.random() < .8 else P * 2
-        color = rnd.choice(["#ffffff", "#cfd8ff", "#9fb0ff"])
-        cls = f' class="tw{rnd.randint(1, 3)}"' if rnd.random() < .3 else ""
-        out.append(rect(x, y, size, size, color, cls + ' opacity=".85"'))
+        cls = f' class="tw{rnd.randint(1, 3)}"' if rnd.random() < .4 else ""
+        out.append(rect(x, y, size, size, "#ffffff", cls))
 
     # crescent moon
     mx, my, r = 790, 62, 8
@@ -186,18 +186,23 @@ def banner():
             if inside and not bite:
                 out.append(rect(mx + gx * P, my + gy * P, P, P, "#f3edd0"))
 
-    # skyline
-    x = 0
+    # skyline: buildings, antennas with blinking red tips, glowing windows
+    x, windows = 0, []
     while x < W:
-        bw = rnd.randrange(10, 24) * P
-        bh = rnd.randrange(6, 18) * P
+        bw = rnd.choice([8, 10, 12, 14, 16]) * P
+        bh = rnd.choice([8, 10, 11, 13, 15, 17]) * P
         top = H - bh
-        out.append(rect(x, top, bw, bh, "#04060d"))
-        for wy in range(top + 2 * P, H - P, 3 * P):
+        out.append(rect(x, top, bw, bh, "#07030f"))
+        if rnd.random() < .3:
+            out.append(rect(x + bw // 2 - P, top - 4 * P, 2 * P, 4 * P, "#07030f"))
+            out.append(rect(x + bw // 2 - P, top - 5 * P, 2 * P, P, RED, ' class="tw1"'))
+        for wy in range(top + 3 * P, H - 2 * P, 4 * P):
             for wx in range(x + 2 * P, x + bw - 2 * P, 3 * P):
-                if rnd.random() < .12:
-                    out.append(rect(wx, wy, P, P, "#f5c84b", ' opacity=".7"'))
+                if rnd.random() < .22:
+                    cls = rnd.choice(["tw1", "tw2", "tw3", "", "", ""])
+                    windows.append(rect(wx, wy, P, 2 * P, "#ffd36b", f' class="{cls}"' if cls else ""))
         x += bw
+    out += windows
 
     out += corner_web()
 
@@ -222,10 +227,10 @@ def banner():
 
     style = (
         "<style>"
-        ".tw1{animation:tw 3s steps(2) infinite}"
-        ".tw2{animation:tw 4.2s steps(2) infinite 1s}"
-        ".tw3{animation:tw 5s steps(2) infinite 2s}"
-        "@keyframes tw{50%{opacity:.25}}"
+        ".tw1{animation:tw 2.4s steps(2) infinite}"
+        ".tw2{animation:tw 3.1s steps(2) infinite .7s}"
+        ".tw3{animation:tw 1.9s steps(2) infinite 1.2s}"
+        "@keyframes tw{50%{opacity:.2}}"
         f".sway{{transform-box:view-box;transform-origin:{web_x + 1}px 0;"
         "animation:sway 5s ease-in-out infinite}"
         "@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}"

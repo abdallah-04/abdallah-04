@@ -2,7 +2,9 @@
 
 <img src="./assets/banner.svg" width="100%" alt="Pixel Spider-Man hanging over a city at night"/>
 
-<sub><i>With great power comes great responsibility.</i></sub>
+<i>Alright, let's do this one last time.</i><br/>
+<i>My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student,<br/>
+and for the last few years I've been building apps, breaking them, and fixing them again.</i>
 
 </div>
 
@@ -34,6 +36,8 @@ const abdallah = {
   <a href="https://github.com/abdallah-04/solving_Sudoku_Image"><img src="./assets/project-sudoku.svg" width="49%" alt="Sudoku Solver: reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking"/></a>
 </p>
 
+<div align="center">
+
 <img src="./assets/h-stack.svg" height="34" alt="Stack"/>
 
 <p>
@@ -44,6 +48,8 @@ const abdallah = {
   <img src="https://skillicons.dev/icons?i=git,github,linux,docker,azure,vscode,figma&theme=dark" alt="Git, GitHub, Linux, Docker, Azure, VS Code, Figma"/>
 </p>
 
+</div>
+
 <img src="./assets/h-stats.svg" height="34" alt="Stats"/>
 
 <p>
@@ -53,7 +59,6 @@ const abdallah = {
 
 <img src="https://streak-stats.demolab.com?user=abdallah-04&hide_border=true&background=0B1020&ring=E62429&fire=1E4FD8&currStrNum=EEF1FF&sideNums=EEF1FF&currStrLabel=E62429&sideLabels=8E9BD0&dates=8E9BD0&stroke=1E4FD8" alt="Contribution streak"/>
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=abdallah-04&bg_color=0b1020&color=c9d1d9&line=e62429&point=1e4fd8&area=true&area_color=1e4fd8&hide_border=true&title_color=e62429" alt="Activity graph"/>
 
 <img src="./assets/h-contributions.svg" height="34" alt="Contributions"/>
 
@@ -68,5 +73,8 @@ const abdallah = {
 
 <a href="mailto:abdullah8almufleh@gmail.com"><img src="https://img.shields.io/badge/Email-0b1020?style=for-the-badge&logo=gmail&logoColor=e62429" alt="Email"/></a>
 <a href="https://linktr.ee/abdallah_almufleh"><img src="https://img.shields.io/badge/Linktree-0b1020?style=for-the-badge&logo=linktree&logoColor=43e55e" alt="Linktree"/></a>
+
+<br/><br/>
+<sub><i>With great power comes great responsibility.</i></sub>
 
 </div>
