@@ -363,6 +363,35 @@ def card(title, desc, tags):
     )
 
 
+def intro_captions(blocks):
+    """Spider-Verse style narration boxes: yellow, outlined, a little tilted."""
+    w, fs, cw, lh = 820, 16, 10.2, 22
+    font = "font-family=\"'Comic Sans MS','Comic Neue',ui-monospace,monospace\" font-weight=\"700\""
+    layout = [(20, -1.5), (300, 1), (90, -1)]
+    out, y = [], 14
+    for (bx, rot), block in zip(layout, blocks):
+        lines = textwrap.wrap(block.upper(), 40)
+        bw = int(max(len(ln) for ln in lines) * cw) + 36
+        bh = len(lines) * lh + 22
+        cx, cy = bx + bw / 2, y + bh / 2
+        out.append(f'<g transform="rotate({rot} {cx} {cy})">')
+        out.append(f'<rect x="{bx + 6}" y="{y + 6}" width="{bw}" height="{bh}" fill="{INK}"/>')
+        out.append(f'<rect x="{bx}" y="{y}" width="{bw}" height="{bh}" fill="#ffe14d" stroke="{INK}" stroke-width="3"/>')
+        for i, ln in enumerate(lines):
+            out.append(f'<text x="{bx + 18}" y="{y + 28 + i * lh}" font-size="{fs}" fill="{INK}" {font}>{ln}</text>')
+        out.append("</g>")
+        y += bh + 14
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {y}" width="{w}" height="{y}">'
+            f'{"".join(out)}</svg>\n')
+
+
+INTRO = [
+    "Alright, let's do this one last time.",
+    "My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student.",
+    "I build mobile and web apps with React Native, Next.js and NestJS, and I like solving hard problems.",
+]
+
+
 if __name__ == "__main__":
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "assets"
     os.makedirs(out_dir, exist_ok=True)
@@ -370,10 +399,12 @@ if __name__ == "__main__":
         f.write(banner())
     with open(os.path.join(out_dir, "divider.svg"), "w") as f:
         f.write(divider())
+    with open(os.path.join(out_dir, "intro-captions.svg"), "w") as f:
+        f.write(intro_captions(INTRO))
     for slug, project in PROJECTS.items():
         with open(os.path.join(out_dir, f"project-{slug}.svg"), "w", encoding="utf-8") as f:
             f.write(card(*project))
     for label in HEADERS:
         with open(os.path.join(out_dir, f"h-{label.lower()}.svg"), "w") as f:
             f.write(header(label))
-    print("wrote banner, divider, headers and project cards to", out_dir)
+    print("wrote banner, intro, divider, headers and project cards to", out_dir)
