@@ -14,7 +14,7 @@ const abdallah = {
   school:  ["42 Amman", "B.Sc. Computer Science @ Al-Balqa Applied University"],
   work:    "Full Stack Developer @ Crown Prince Foundation",
   focus:   ["React Native", "TypeScript", "C & Linux system programming"],
-  backend: ["Strapi", "PocketBase", "Firebase", "PostgreSQL"],
+  backend: ["Node.js", "NestJS", "Strapi", "Firebase", "PostgreSQL"],
 };
 ```
 
@@ -39,7 +39,7 @@ const abdallah = {
 <p>
   <img src="https://skillicons.dev/icons?i=ts,js,python,c,cpp,java,bash,html,css&theme=dark" alt="TypeScript, JavaScript, Python, C, C++, Java, Bash, HTML, CSS"/>
   <br/>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,nodejs,express,postgres,firebase&theme=dark" alt="React, Next.js, Tailwind, Node.js, Express, PostgreSQL, Firebase"/>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,nodejs,nestjs,express,postgres,firebase&theme=dark" alt="React, Next.js, Tailwind, Node.js, NestJS, Express, PostgreSQL, Firebase"/>
   <br/>
   <img src="https://skillicons.dev/icons?i=git,github,linux,docker,azure,vscode,figma&theme=dark" alt="Git, GitHub, Linux, Docker, Azure, VS Code, Figma"/>
 </p>
