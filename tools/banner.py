@@ -45,6 +45,7 @@ FONT = {
     '4': ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
     '2': ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
     '-': ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+    '.': ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
     '/': ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
     ' ': ["00000"] * 7,
 }
@@ -437,6 +438,43 @@ def intro_captions(blocks):
             f'{"".join(out)}</svg>\n')
 
 
+QUOTE = "WITH GREAT POWER COMES GREAT RESPONSIBILITY."
+
+
+def typewriter_css(n, per_char=.07, hold=3.0, gap=.6, cursor_x=None):
+    """CSS that reveals elements .k0..k{n-1} one by one, holds, then clears and loops.
+    cursor_x[i] is where the cursor sits once i characters are shown."""
+    total = n * per_char + hold + gap
+    pct = lambda t: f"{t / total * 100:.3f}%"
+    end = n * per_char + hold
+    css = [f".k{{opacity:0;animation:none {total:.2f}s linear infinite}}"]
+    for i in range(n):
+        t = (i + 1) * per_char
+        css.append(f".k{i}{{animation-name:k{i}}}@keyframes k{i}{{0%,{pct(t - .001)}{{opacity:0}}"
+                   f"{pct(t)},{pct(end)}{{opacity:1}}{pct(end + .001)},100%{{opacity:0}}}}")
+    if cursor_x:
+        frames = "".join(f"{pct(i * per_char)}{{transform:translateX({x}px)}}" for i, x in enumerate(cursor_x))
+        css.append(f".cur{{animation:cur {total:.2f}s step-end infinite}}@keyframes cur{{{frames}"
+                   f"{pct(end)}{{transform:translateX({cursor_x[-1]}px)}}100%{{transform:translateX({cursor_x[0]}px)}}}}"
+                   ".blink{animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}")
+    return "<style>" + "".join(css) + "</style>"
+
+
+def quote(s=QUOTE, scale=2):
+    """The closing quote, typed out letter by letter with a red block cursor."""
+    pad, cw = 16, 6 * scale
+    w = pad * 2 + len(s) * cw + cw
+    h = pad * 2 + 7 * scale
+    out = [f'<rect width="{w}" height="{h}" rx="8" fill="{CARD}"/>']
+    for i, ch in enumerate(s):
+        if ch != " ":
+            out.append(f'<g class="k k{i}">' + "".join(text(ch, pad + i * cw, pad, scale, SUB)) + "</g>")
+    cursor_x = [i * cw for i in range(len(s) + 1)]
+    out.append(f'<g class="cur"><rect class="blink" x="{pad}" y="{pad}" width="{cw - scale}" height="{7 * scale}" fill="{RED}"/></g>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+            f'shape-rendering="crispEdges">{typewriter_css(len(s), cursor_x=cursor_x)}{"".join(out)}</svg>\n')
+
+
 INTRO = [
     "Alright, let's do this one last time.",
     "My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student.",
@@ -453,6 +491,8 @@ if __name__ == "__main__":
         f.write(divider())
     with open(os.path.join(out_dir, "intro-captions.svg"), "w") as f:
         f.write(intro_captions(INTRO))
+    with open(os.path.join(out_dir, "quote.svg"), "w") as f:
+        f.write(quote())
     for slug, project in PROJECTS.items():
         with open(os.path.join(out_dir, f"project-{slug}.svg"), "w", encoding="utf-8") as f:
             f.write(card(*project))

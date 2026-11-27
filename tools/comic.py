@@ -24,7 +24,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from banner import INTRO, PROJECTS  # noqa: E402
+from banner import INTRO, PROJECTS, QUOTE, typewriter_css  # noqa: E402
 
 PAPER, INK, RED, BLUE, YELLOW = "#f3e6c4", "#141414", "#d6322f", "#2b5aa8", "#ffd23f"
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
@@ -289,6 +289,22 @@ def about_card(fields, name="ABDALLAH AL-MUFLEH"):
     return svg(W, H, out, defs)
 
 
+def quote(s=QUOTE, size=22):
+    """The closing quote in a yellow caption box, typed out letter by letter with an ink cursor."""
+    pad = 16
+    xs = [pad + measure(s[:i], size) for i in range(len(s) + 1)]
+    w, h = int(xs[-1] + pad + 12), int(size + pad * 1.6)
+    base = pad * .8 + size * .85
+    out = [f'<rect x="5" y="5" width="{w - 6}" height="{h - 6}" fill="{INK}"/>',
+           f'<rect x="1.5" y="1.5" width="{w - 7}" height="{h - 7}" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>']
+    for i, ch in enumerate(s):
+        if ch != " ":
+            out.append(f'<g class="k k{i}">{letters(ch, xs[i], base, size, INK)}</g>')
+    out.append(f'<g class="cur"><rect class="blink" x="0" y="{base - size * .8:.1f}" width="4" '
+               f'height="{size * .9:.1f}" fill="{RED}"/></g>')
+    return svg(w, h, out, defs=typewriter_css(len(s), cursor_x=[round(x + 2, 1) for x in xs]))
+
+
 def divider():
     # yellow zigzag inside an ink outline, so it shows on GitHub's light and dark pages
     W, H, mid = 900, 40, 450
@@ -310,7 +326,7 @@ if __name__ == "__main__":
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "assets/comic"
     os.makedirs(out_dir, exist_ok=True)
     files = {"banner.svg": banner(), "intro.svg": intro(INTRO), "about.svg": about_card(ABOUT),
-             "divider.svg": divider()}
+             "divider.svg": divider(), "quote.svg": quote()}
     files.update({f"h-{h.lower()}.svg": header(h) for h in HEADERS})
     files.update({f"project-{slug}.svg": card(*p) for slug, p in PROJECTS.items()})
     for name, content in files.items():
