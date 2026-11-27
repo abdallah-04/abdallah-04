@@ -7,20 +7,29 @@ vector shapes so the SVGs need no font to display. That step needs fontTools:
     python tools/comic.py assets/comic
 
 The text itself (intro, projects) is shared with the pixel version in banner.py.
+The Spider-Man picture and the spider emblem are read from the local source images in
+assets/ (kept out of git) and embedded, shrunk, inside the SVGs.
 """
+import base64
+import io
 import math
 import os
 import random
 import sys
 
+import numpy as np
+
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from banner import INTRO, PROJECTS  # noqa: E402
 
 PAPER, INK, RED, BLUE, YELLOW = "#f3e6c4", "#141414", "#d6322f", "#2b5aa8", "#ffd23f"
-SHADE, EYE = "#8e1a18", "#f8f1dc"
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+HERO_IMG = os.path.join(ASSETS, "comic spider man example.jpg")
+EMBLEM_IMG = os.path.join(ASSETS, "commic icon.jfif")
 
 FONT = TTFont(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Bangers-Regular.ttf"))
 GLYPHS, CMAP = FONT.getGlyphSet(), FONT.getBestCmap()
@@ -73,6 +82,38 @@ def wrap(s, size, width):
     return lines + [cur]
 
 
+# ---------------------------------------------------------------- images
+
+def _data_uri(img, fmt, **kw):
+    buf = io.BytesIO()
+    img.save(buf, fmt, **kw)
+    return f"data:image/{fmt.lower()};base64,{base64.b64encode(buf.getvalue()).decode()}"
+
+
+def hero(px):
+    """The comic Spider-Man picture, square, as a small JPEG."""
+    im = Image.open(HERO_IMG).convert("RGB")
+    side = min(im.size)
+    im = im.crop(((im.width - side) // 2, 0, (im.width + side) // 2, side))
+    return _data_uri(im.resize((px, px), Image.LANCZOS), "JPEG", quality=82, optimize=True)
+
+
+def emblem(height_px):
+    """The red spider emblem with its checkerboard background removed: (data uri, width/height)."""
+    im = Image.open(EMBLEM_IMG).convert("RGB")
+    im = im.resize((im.width * height_px * 2 // im.height, height_px * 2), Image.LANCZOS)
+    rgb = np.asarray(im).astype(int)
+    # alpha from how red a pixel is: the grey/white checkerboard -> 0, the emblem -> 255
+    redness = rgb[..., 0] - rgb[..., 1:].max(axis=2)
+    alpha = Image.fromarray(np.clip((redness - 40) * 4, 0, 255).astype("uint8"))
+    im = im.convert("RGBA")
+    im.putalpha(alpha)
+    im = im.crop(alpha.getbbox())
+    ratio = im.width / im.height
+    im = im.resize((round(height_px * ratio), height_px), Image.LANCZOS)
+    return _data_uri(im, "PNG", optimize=True), ratio
+
+
 # ---------------------------------------------------------------- shared bits
 
 def halftone_defs(step=7, r=1.3, opacity=.22, edge_only=False):
@@ -110,17 +151,6 @@ def bolt(points, w=5):
             f'stroke-linejoin="miter" stroke-linecap="round"/>')
 
 
-def mini_spider(cx, cy, s=1.0, fill=RED):
-    legs = []
-    for side in (-1, 1):
-        for dy, (kx, ky) in zip((-4, -1.5, 1.5, 4), ((9, -9), (11, -3), (11, 3), (9, 9))):
-            x0, y0 = cx + side * 3 * s, cy + dy * s
-            legs.append(f"M{x0:.1f} {y0:.1f}L{cx + side * kx * s:.1f} {cy + (dy + ky) * s:.1f}")
-    return (f'<path d="{"".join(legs)}" stroke="{INK}" stroke-width="{1.8 * s:.1f}" fill="none" stroke-linecap="round"/>'
-            f'<ellipse cx="{cx}" cy="{cy - 3 * s:.1f}" rx="{3 * s:.1f}" ry="{3 * s:.1f}" fill="{fill}" stroke="{INK}" stroke-width="{1.2 * s:.1f}"/>'
-            f'<ellipse cx="{cx}" cy="{cy + 3.5 * s:.1f}" rx="{4 * s:.1f}" ry="{5 * s:.1f}" fill="{fill}" stroke="{INK}" stroke-width="{1.2 * s:.1f}"/>')
-
-
 def svg(w, h, body, defs=""):
     glyphs = "".join(f'<path id="g-{name}" d="{d}"/>' for name, d in USED.items() if d)
     USED.clear()
@@ -128,66 +158,27 @@ def svg(w, h, body, defs=""):
             f'<defs>{glyphs}{defs}</defs>{"".join(body)}</svg>\n')
 
 
-# ---------------------------------------------------------------- Spider-Man mask
-
-def mask_head(cx, top, bottom):
-    """An original comic-style Spider-Man mask: ink outline, web lines, big cream eyes."""
-    h = bottom - top
-    s = h / 186  # drawn for a 186px tall head, scaled to fit
-    def P(x, y):
-        return f"{cx + x * s:.1f} {top + y * s:.1f}"
-    head = (f"M{P(0, 0)} C{P(55, 0)} {P(70, 55)} {P(62, 100)} C{P(54, 145)} {P(25, 182)} {P(0, 186)} "
-            f"C{P(-25, 182)} {P(-54, 145)} {P(-62, 100)} C{P(-70, 55)} {P(-55, 0)} {P(0, 0)}Z")
-    neck = f"M{P(-34, 160)} L{P(-46, 260)} L{P(46, 260)} L{P(34, 160)}Z"
-    ox, oy = cx, top + 90 * s  # web centre, between the eyes
-    out = [f'<clipPath id="head"><path d="{head}"/></clipPath>',
-           f'<path d="{neck}" fill="{RED}" stroke="{INK}" stroke-width="{6 * s:.1f}"/>',
-           f'<path d="{head}" fill="{RED}"/>',
-           # halftone shading on the right side of the face
-           f'<g clip-path="url(#head)"><rect x="{cx + 18 * s:.1f}" y="{top}" width="{80 * s:.1f}" height="{h}" '
-           f'fill="url(#shade)"/></g>']
-    # web: radial strands plus sagging cross strands, clipped to the head
-    angles = [i * math.pi / 8 for i in range(16)]
-    web = [f"M{ox:.1f} {oy:.1f}L{ox + 220 * math.cos(a):.1f} {oy + 220 * math.sin(a):.1f}" for a in angles]
-    for r in (28, 56, 86, 118):
-        for a0, a1 in zip(angles, angles[1:] + angles[:1]):
-            if a1 < a0:
-                a1 += 2 * math.pi
-            mid = (a0 + a1) / 2
-            web.append(f"M{ox + r * s * math.cos(a0):.1f} {oy + r * s * math.sin(a0):.1f}"
-                       f"Q{ox + r * s * .82 * math.cos(mid):.1f} {oy + r * s * .82 * math.sin(mid):.1f} "
-                       f"{ox + r * s * math.cos(a1):.1f} {oy + r * s * math.sin(a1):.1f}")
-    out.append(f'<g clip-path="url(#head)"><path d="{"".join(web)}" stroke="{INK}" stroke-width="{2 * s:.1f}" '
-               f'fill="none" stroke-opacity=".85"/></g>')
-    out.append(f'<path d="{head}" fill="none" stroke="{INK}" stroke-width="{7 * s:.1f}"/>')
-    # eyes: thick black rim, cream lens; right eye mirrors the left
-    eye = (f"M{P(-6, 82)} C{P(-14, 58)} {P(-44, 50)} {P(-52, 62)} C{P(-58, 86)} {P(-42, 116)} {P(-14, 116)} "
-           f"C{P(-4, 108)} {P(-2, 92)} {P(-6, 82)}Z")
-    for flip in ("", f' transform="translate({2 * cx} 0) scale(-1 1)"'):
-        out.append(f'<g{flip}><path d="{eye}" fill="{INK}" stroke="{INK}" stroke-width="{11 * s:.1f}" '
-                   f'stroke-linejoin="round"/><path d="{eye}" fill="{EYE}"/></g>')
-    return out
-
-
 # ---------------------------------------------------------------- pieces
 
 def banner(name="ABDALLAH AL-MUFLEH"):
     W, H = 900, 260
-    hx, htop = 175, 34
+    px, py, side = 38, 24, 212  # the Spider-Man panel
+    cx, cy = px + side / 2, py + side / 2
     defs = halftone_defs(step=7, r=1.7, opacity=.32, edge_only=True) + (
-        f'<pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-        f'<circle cx="3" cy="3" r="1.6" fill="{SHADE}" fill-opacity=".6"/></pattern>'
         f'<clipPath id="panel"><rect width="{W}" height="{H}"/></clipPath>')
     out = ['<g clip-path="url(#panel)">', f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
            f'<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#edge)"/>']
-    out += action_lines(hx, htop + 95, 56, 120, 1000, seed=3, opacity=.7)
-    out += mask_head(hx, htop, htop + 186)
-    out.append(bolt([(232, 44), (252, 30), (248, 46), (270, 34)]))
-    out.append(bolt([(246, 86), (272, 80), (262, 94), (290, 90)]))
-    out.append(bolt([(222, 20), (232, 4), (236, 18), (248, 2)], w=4))
-    out.append(bolt([(118, 44), (98, 30), (102, 46), (80, 34)]))
+    out += action_lines(cx, cy, 56, 120, 1000, seed=3, opacity=.7)
+    # the comic Spider-Man as a tilted panel with an ink frame and a hard shadow
+    out += [f'<g transform="rotate(-3 {cx} {cy})">',
+            f'<rect x="{px + 7}" y="{py + 7}" width="{side}" height="{side}" fill="{INK}"/>',
+            f'<image x="{px}" y="{py}" width="{side}" height="{side}" href="{hero(side * 2)}"/>',
+            f'<rect x="{px}" y="{py}" width="{side}" height="{side}" fill="none" stroke="{INK}" stroke-width="6"/>',
+            "</g>"]
+    out.append(bolt([(262, 40), (284, 26), (280, 42), (304, 30)]))
+    out.append(bolt([(270, 84), (298, 78), (288, 92), (318, 88)]))
     # title: ink shadow, then yellow letters with a thick ink outline
-    size, tx, ty = 66, 600, 150
+    size, tx, ty = 64, 600, 152
     out.append(letters(name, tx + 6, ty + 6, size, INK, anchor="middle"))
     out.append(letters(name, tx, ty, size, YELLOW, stroke=INK, stroke_w=7, anchor="middle"))
     out.append("</g>")
@@ -225,7 +216,7 @@ def header(label):
     out = ['<g transform="rotate(-1.5 100 22)">',
            f'<rect x="7" y="9" width="{w - 12}" height="38" fill="{INK}"/>',
            f'<rect x="3" y="5" width="{w - 12}" height="38" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>',
-           mini_spider(26, 24, 1.15),
+           f'<image x="12" y="9" width="{30 * EMBLEM_RATIO:.1f}" height="30" href="{EMBLEM_30}"/>',
            letters(label, 48, 36, size, INK), "</g>"]
     return svg(w, 54, out)
 
@@ -262,10 +253,11 @@ def divider():
             out.append(f'<polyline points="{zig(x0, x1)}" fill="none" stroke="{color}" stroke-width="{width}" '
                        f'stroke-linejoin="round" stroke-linecap="round"/>')
     out += [f'<circle cx="{mid}" cy="20" r="17" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>',
-            mini_spider(mid, 20, 1.1)]
+            f'<image x="{mid - 11 * EMBLEM_RATIO:.1f}" y="9" width="{22 * EMBLEM_RATIO:.1f}" height="22" href="{EMBLEM_30}"/>']
     return svg(W, H, out)
 
 
+EMBLEM_30, EMBLEM_RATIO = emblem(90)  # drawn at 30px or less, stored at 3x for sharp screens
 HEADERS = ["ABOUT", "PROJECTS", "STACK", "CONTRIBUTIONS", "CONTACT"]
 
 if __name__ == "__main__":
