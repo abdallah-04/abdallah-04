@@ -46,18 +46,6 @@ FONT = {
     '2': ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
     '-': ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
     '.': ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
-    'X': ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
-    '{': ["00110", "00100", "00100", "01000", "00100", "00100", "00110"],
-    '}': ["01100", "00100", "00100", "00010", "00100", "00100", "01100"],
-    '[': ["01110", "01000", "01000", "01000", "01000", "01000", "01110"],
-    ']': ["01110", "00010", "00010", "00010", "00010", "00010", "01110"],
-    '"': ["01010", "01010", "00000", "00000", "00000", "00000", "00000"],
-    ',': ["00000", "00000", "00000", "00000", "01100", "00100", "01000"],
-    ':': ["00000", "01100", "01100", "00000", "01100", "01100", "00000"],
-    ';': ["00000", "01100", "01100", "00000", "01100", "00100", "01000"],
-    '=': ["00000", "00000", "11111", "00000", "11111", "00000", "00000"],
-    '@': ["01110", "10001", "10111", "10101", "10111", "10000", "01110"],
-    '&': ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
     '/': ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
     ' ': ["00000"] * 7,
 }
@@ -487,71 +475,17 @@ def quote(s=QUOTE, scale=2):
             f'shape-rendering="crispEdges">{typewriter_css(len(s), cursor_x=cursor_x)}{"".join(out)}</svg>\n')
 
 
-ABOUT = [
-    ("role", "Software Engineer"),
-    ("school", ["42 Amman", "B.Sc. Computer Science @ Al-Balqa Applied University"]),
-    ("work", "Full Stack Developer @ Crown Prince Foundation"),
-    ("focus", ["React Native", "Next.js", "NestJS", "TypeScript", "C & Linux system programming"]),
-    ("backend", ["Node.js", "NestJS", "Strapi", "Firebase", "PostgreSQL"]),
-]
-
-
-def code_lines(fields, max_cols=70):
-    """The About fields as JS source, split into lines of (text, color) tokens.
-    A list that would run past max_cols continues under its opening bracket."""
-    key_w = max(len(k) for k, _ in fields) + 1
-    punct, key, string, keyword = TEXT, RED, "#a9c1ff", "#5b7fff"
-    lines = [[("CONST", keyword), (" ABDALLAH = {", punct)]]
-    for k, v in fields:
-        line = [("  " + f"{k}:".upper().ljust(key_w + 1), key)]
-        col = 2 + key_w + 1
-        if isinstance(v, str):
-            line += [(f'"{v.upper()}"', string), (",", punct)]
-            lines.append(line)
-            continue
-        line.append(("[", punct))
-        indent = col + 1
-        col += 1
-        for i, item in enumerate(v):
-            tail = "]," if i == len(v) - 1 else ","
-            piece = f'"{item.upper()}"'
-            if i and col + 1 + len(piece) + len(tail) > max_cols:
-                lines.append(line)
-                line, col = [(" " * indent, punct)], indent
-            elif i:
-                line.append((" ", punct))
-                col += 1
-            line += [(piece, string), (tail, punct)]
-            col += len(piece) + len(tail)
-        lines.append(line)
-    lines.append([("};", punct)])
-    return lines
-
-
-def terminal(fields, scale=2):
-    """A retro pixel terminal window showing the About code, with a blinking cursor."""
-    cw, lh, pad, bar = 6 * scale, 11 * scale, 20, 30
-    lines = code_lines(fields)
-    w = 900
-    h = bar + pad * 2 + len(lines) * lh - (lh - 7 * scale)
-    out = [f'<clipPath id="win"><rect width="{w}" height="{h}" rx="10"/></clipPath><g clip-path="url(#win)">',
-           rect(0, 0, w, h, CARD), rect(0, 0, w, bar, NIGHT[0])]
+def file_tab(name="ABDALLAH.JS", w=900, h=30):
+    """A pixel terminal title bar (three window dots + file name) that sits on top of
+    the About code block in the README."""
+    out = [f'<clipPath id="tab"><rect width="{w}" height="{h + 8}" rx="6"/></clipPath><g clip-path="url(#tab)">',
+           rect(0, 0, w, h, NIGHT[0])]
     for i, color in enumerate((RED, "#ffd36b", "#5b7fff")):
         out.append(rect(14 + i * 18, 11, 8, 8, color))
-    out += text("ABDALLAH.JS", (w - text_width("ABDALLAH.JS", 2)) // 2, 8, 2, SUB)
-    y = bar + pad
-    for line in lines:
-        x = pad
-        for chunk, color in line:
-            out += text(chunk, x, y, scale, color)
-            x += len(chunk) * cw
-        y += lh
-    # blinking block cursor right after the closing "};"
-    out.append(f'<rect class="blink" x="{x + scale}" y="{y - lh}" width="{cw - scale}" height="{7 * scale}" fill="{RED}"/>')
+    out += text(name, (w - text_width(name, 2)) // 2, 8, 2, SUB)
     out.append("</g>")
-    style = "<style>.blink{animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}</style>"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'shape-rendering="crispEdges">{style}{"".join(out)}</svg>\n')
+            f'shape-rendering="crispEdges">{"".join(out)}</svg>\n')
 
 
 INTRO = [
@@ -572,8 +506,8 @@ if __name__ == "__main__":
         f.write(intro_captions(INTRO))
     with open(os.path.join(out_dir, "quote.svg"), "w") as f:
         f.write(quote())
-    with open(os.path.join(out_dir, "about.svg"), "w") as f:
-        f.write(terminal(ABOUT))
+    with open(os.path.join(out_dir, "about-tab.svg"), "w") as f:
+        f.write(file_tab())
     for slug, project in PROJECTS.items():
         with open(os.path.join(out_dir, f"project-{slug}.svg"), "w", encoding="utf-8") as f:
             f.write(card(*project))
