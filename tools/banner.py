@@ -303,7 +303,13 @@ def banner():
     out.append("</g>")
 
     # name + role
-    out += ctext("ABDALLAH", 82, 7, TEXT, shadow=RED)
+    # name with a Spider-Verse glitch: red/blue copies that jump apart every few seconds
+    out.append('<g class="gB">')
+    out += ctext("ABDALLAH", 82, 7, BLUE)
+    out.append('</g><g class="gR">')
+    out += ctext("ABDALLAH", 82, 7, RED)
+    out.append("</g>")
+    out += ctext("ABDALLAH", 82, 7, TEXT, shadow=INK)
     out += ctext("SOFTWARE ENGINEER / 42 AMMAN", 150, 3, SUB)
 
     style = (
@@ -312,6 +318,11 @@ def banner():
         ".tw2{animation:tw 3.1s steps(2) infinite .7s}"
         ".tw3{animation:tw 1.9s steps(2) infinite 1.2s}"
         "@keyframes tw{50%{opacity:.2}}"
+        ".gR{animation:gr 4s steps(1) infinite}.gB{animation:gb 4s steps(1) infinite}"
+        "@keyframes gr{0%,88%{transform:translate(4px,0)}89%{transform:translate(-8px,0)}"
+        "92%{transform:translate(8px,5px)}95%,100%{transform:translate(4px,0)}}"
+        "@keyframes gb{0%,88%{transform:translate(-4px,0)}89%{transform:translate(8px,0)}"
+        "92%{transform:translate(-8px,-5px)}95%,100%{transform:translate(-4px,0)}}"
         f".sway{{transform-box:view-box;transform-origin:{web_x + P // 2}px 0;"
         "animation:sway 5s ease-in-out infinite}"
         "@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}"

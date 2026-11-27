@@ -30,11 +30,11 @@ const abdallah = {
 <img src="./assets/h-stack.svg" height="34" alt="Stack"/>
 
 <p>
-  <img src="https://skillicons.dev/icons?i=ts,js,python,c,cpp,java,bash,html,css&theme=dark" alt="TypeScript, JavaScript, Python, C, C++, Java, Bash, HTML, CSS"/>
-  <br/>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,nodejs,nestjs,express,postgres,firebase&theme=dark" alt="React, Next.js, Tailwind, Node.js, NestJS, Express, PostgreSQL, Firebase"/>
-  <br/>
-  <img src="https://skillicons.dev/icons?i=git,github,linux,docker,azure,vscode,figma&theme=dark" alt="Git, GitHub, Linux, Docker, Azure, VS Code, Figma"/>
+<img src="https://img.shields.io/badge/TypeScript-120b33?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript"/>&nbsp;<img src="https://img.shields.io/badge/JavaScript-120b33?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript"/>&nbsp;<img src="https://img.shields.io/badge/C-120b33?style=for-the-badge&logo=c&logoColor=A8B9CC" alt="C"/>&nbsp;<img src="https://img.shields.io/badge/C%2B%2B-120b33?style=for-the-badge&logo=cplusplus&logoColor=659AD2" alt="C++"/>&nbsp;<img src="https://img.shields.io/badge/Python-120b33?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python"/>&nbsp;<img src="https://img.shields.io/badge/Java-120b33?style=for-the-badge&logo=openjdk&logoColor=FFFFFF" alt="Java"/>&nbsp;<img src="https://img.shields.io/badge/Bash-120b33?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash"/>
+<br/>
+<img src="https://img.shields.io/badge/React-120b33?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"/>&nbsp;<img src="https://img.shields.io/badge/Next.js-120b33?style=for-the-badge&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js"/>&nbsp;<img src="https://img.shields.io/badge/NestJS-120b33?style=for-the-badge&logo=nestjs&logoColor=E0234E" alt="NestJS"/>&nbsp;<img src="https://img.shields.io/badge/Node.js-120b33?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js"/>&nbsp;<img src="https://img.shields.io/badge/Express-120b33?style=for-the-badge&logo=express&logoColor=FFFFFF" alt="Express"/>&nbsp;<img src="https://img.shields.io/badge/Tailwind%20CSS-120b33?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS"/>
+<br/>
+<img src="https://img.shields.io/badge/PostgreSQL-120b33?style=for-the-badge&logo=postgresql&logoColor=6E9CF7" alt="PostgreSQL"/>&nbsp;<img src="https://img.shields.io/badge/Firebase-120b33?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase"/>&nbsp;<img src="https://img.shields.io/badge/Git-120b33?style=for-the-badge&logo=git&logoColor=F05032" alt="Git"/>&nbsp;<img src="https://img.shields.io/badge/Linux-120b33?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux"/>&nbsp;<img src="https://img.shields.io/badge/Docker-120b33?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"/>&nbsp;<img src="https://img.shields.io/badge/Figma-120b33?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="Figma"/>
 </p>
 
 <img src="./assets/h-stats.svg" height="34" alt="Stats"/>
@@ -43,10 +43,6 @@ const abdallah = {
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=abdallah-04&show_icons=true&count_private=true&hide_border=true&bg_color=120b33&title_color=e62429&icon_color=1e4fd8&text_color=c9d1d9" alt="GitHub stats"/>
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=abdallah-04&layout=compact&hide=roff&hide_border=true&bg_color=120b33&title_color=e62429&text_color=c9d1d9" alt="Top languages"/>
 </p>
-
-<img src="https://streak-stats.demolab.com?user=abdallah-04&hide_border=true&background=120B33&ring=E62429&fire=1E4FD8&currStreakNum=FFFFFF&sideNums=EEF1FF&currStreakLabel=E62429&sideLabels=8E9BD0&dates=8E9BD0&stroke=1E4FD8" alt="Contribution streak"/>
-
-<br/><br/>
 
 <img src="./assets/h-contributions.svg" height="34" alt="Contributions"/>
 <br/><br/>
