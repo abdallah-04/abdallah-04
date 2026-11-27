@@ -312,7 +312,6 @@ def banner(name="ABDALLAH AL-MUFLEH", scale=4, name_y=104):
     out += ctext(name, name_y, scale, RED)
     out.append("</g>")
     out += ctext(name, name_y, scale, TEXT, shadow=INK)
-    out += ctext("SOFTWARE ENGINEER", 150, 3, SUB)
 
     style = (
         "<style>"
