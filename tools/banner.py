@@ -375,7 +375,7 @@ def divider():
     )
 
 
-HEADERS = ["ABOUT", "PROJECTS", "STACK", "CONTRIBUTIONS", "CONTACT"]
+HEADERS = ["PROJECTS", "STACK", "CONTRIBUTIONS", "CONTACT"]
 
 
 def header(label):

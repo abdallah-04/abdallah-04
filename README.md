@@ -6,8 +6,6 @@
 
 </div>
 
-<img src="./assets/h-about.svg" height="34" alt="About"/>
-
 <img src="./assets/about-tab.svg" width="100%" alt="abdallah.js"/>
 
 ```js
