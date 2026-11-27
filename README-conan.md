@@ -39,8 +39,8 @@ const abdallah = {
 <br/><br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web.svg" alt="Contribution graph"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-gray-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-gray.svg" alt="Contribution graph"/>
 </picture>
 
 <img src="./assets/conan/divider.svg" width="100%"/>

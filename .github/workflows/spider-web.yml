@@ -22,12 +22,15 @@ jobs:
           outputs: |
             dist/spider-web-dark.svg?palette=github-dark&color_dots=#161b22,#0e2a6b,#1e4fd8,#5b7fff,#9fb4ff
             dist/spider-web.svg?color_dots=#ebedf0,#c7d2fe,#8ea2ff,#4f6bff,#1e4fd8
+            dist/spider-web-gray-dark.svg?palette=github-dark&color_dots=#161b22,#3a3a3a,#6b6b6b,#a8a8a8,#f0f0f0
+            dist/spider-web-gray.svg?color_dots=#ebedf0,#cfcfcf,#9a9a9a,#5a5a5a,#1a1a1a
 
       - name: Remove the snake and stop the animation
         run: |
           mkdir -p public
-          python3 tools/static_graph.py dist/spider-web-dark.svg public/spider-web-dark.svg
-          python3 tools/static_graph.py dist/spider-web.svg public/spider-web.svg
+          for f in spider-web-dark spider-web spider-web-gray-dark spider-web-gray; do
+            python3 tools/static_graph.py "dist/$f.svg" "public/$f.svg"
+          done
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
