@@ -18,68 +18,19 @@ import random
 import sys
 
 import numpy as np
-
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from banner import INTRO, PROJECTS, QUOTE, typewriter_css  # noqa: E402
+from lettering import Lettering  # noqa: E402
 
 PAPER, INK, RED, BLUE, YELLOW = "#f3e6c4", "#141414", "#d6322f", "#2b5aa8", "#ffd23f"
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 HERO_IMG = os.path.join(ASSETS, "comic spider man example.jpg")
 EMBLEM_IMG = os.path.join(ASSETS, "commic icon.jfif")
 
-FONT = TTFont(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Bangers-Regular.ttf"))
-GLYPHS, CMAP = FONT.getGlyphSet(), FONT.getBestCmap()
-UPM = FONT["head"].unitsPerEm
-SWAP = {"·": "-", "’": "'"}
-USED = {}  # glyph name -> path data, for the SVG being built (flushed by svg())
-
-
-# ---------------------------------------------------------------- lettering
-
-def _glyph(ch):
-    ch = SWAP.get(ch, ch)
-    return CMAP.get(ord(ch)) or CMAP.get(ord(" "))
-
-
-def measure(s, size):
-    return sum(GLYPHS[_glyph(ch)].width for ch in s) * size / UPM
-
-
-def letters(s, x, y, size, fill, stroke=None, stroke_w=0, anchor="start", extra=""):
-    """Text as one vector path. (x, y) is the baseline start (or middle/end, per anchor)."""
-    w = measure(s, size)
-    x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
-    k = size / UPM
-    parts, cx = [], 0
-    for ch in s:
-        name = _glyph(ch)
-        if name not in USED:
-            pen = SVGPathPen(GLYPHS)
-            GLYPHS[name].draw(pen)
-            USED[name] = pen.getCommands()
-        if USED[name]:
-            parts.append(f'<use href="#g-{name}" x="{cx}"/>')
-        cx += GLYPHS[name].width
-    stroke_attr = (f' stroke="{stroke}" stroke-width="{stroke_w / k:.1f}" stroke-linejoin="round" '
-                   f'paint-order="stroke"') if stroke else ""
-    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})" fill="{fill}"{stroke_attr}{extra}>'
-            + "".join(parts) + "</g>")
-
-
-def wrap(s, size, width):
-    lines, cur = [], ""
-    for word in s.split():
-        test = f"{cur} {word}".strip()
-        if cur and measure(test, size) > width:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = test
-    return lines + [cur]
+LETTERING = Lettering(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Bangers-Regular.ttf"))
+measure, letters, wrap = LETTERING.measure, LETTERING.letters, LETTERING.wrap
 
 
 # ---------------------------------------------------------------- images
@@ -152,8 +103,7 @@ def bolt(points, w=5):
 
 
 def svg(w, h, body, defs=""):
-    glyphs = "".join(f'<path id="g-{name}" d="{d}"/>' for name, d in USED.items() if d)
-    USED.clear()
+    glyphs = LETTERING.flush_defs()
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
             f'<defs>{glyphs}{defs}</defs>{"".join(body)}</svg>\n')
 
