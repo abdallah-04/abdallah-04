@@ -47,43 +47,102 @@ FONT = {
     ' ': ["00000"] * 7,
 }
 
-# Spider-Man, drawn upright; flipped so he hangs from his web.
+# Spider-Man hanging upside-down on his web (G = web thread through the body).
 SPIDEY = [
-    "....KKKKK....",
-    "..KKRRRRRKK..",
-    ".KRRRRRRRRRK.",
-    ".KRKKRRRKKRK.",
-    ".KKWWKRKWWKK.",
-    ".KWWWKRKWWWK.",
-    ".KRWWKRKWWRK.",
-    "..KRRRRRRRK..",
-    "...KKRRRKK...",
-    "..KKRRRRRKK..",
-    ".KRRBRRRBRRK.",
-    "KRRKBBRBBKRRK",
-    "KRKKBBRBBKKRK",
-    "KRK.KBRBK.KRK",
-    "KKK.KRRRK.KKK",
-    "....KRRRK....",
-    "....KBBBK....",
-    "...KBBKBBK...",
-    "...KBK.KBK...",
-    "...KRK.KRK...",
-    "...KKK.KKK...",
+    '.......KGK.......',
+    '......KRGRK......',
+    '....KKKRGRKKK....',
+    '...KRRRGGGRRRK...',
+    '..KRRRRGGGRRRRK..',
+    '.KBBBRKKGKKRBBBK.',
+    'KBBBBKRRKRRKBBBBK',
+    'KBBBKRRRKRRRKBBBK',
+    '.KBKRRBKRKBRRKBK.',
+    '..KRRBKBRBKBRRK..',
+    '.KRRRKBRRRBKRRRK.',
+    '.KRRRRKKKKKRRRRK.',
+    '..KRKKRRRRRKKRK..',
+    '...KRRRRRRRRRK...',
+    '..KRRRRRRRRRRRK..',
+    '.KRKKKKRRRKKKKRK.',
+    '.KKWWWWKRKWWWWKK.',
+    '.KWWWWWWKWWWWWWK.',
+    '.KWWWWWWKWWWWWWK.',
+    '.KWWWWWWKWWWWWWK.',
+    '.KWWWWWKRKWWWWWK.',
+    '.KKWWWKRRRKWWWKK.',
+    '.KRKKKRRRRRKKKRK.',
+    '..KRRRRRRRRRRRK..',
+    '...KRRRRRRRRRK...',
+    '....KKRRRRRKK....',
+    '......KKKKK......',
 ]
-SPIDEY_COLORS = {"K": INK, "R": RED, "B": BLUE, "W": "#ffffff"}
+THREAD = "#c9cede"
+SPIDEY_COLORS = {"K": INK, "R": RED, "B": BLUE, "W": "#e8e8ee", "G": THREAD}
 
-# Spider emblem from the suit, used on the divider.
+# Spider emblem, drawn at 2x and scaled down where it is used.
 LOGO = [
-    "R.........R",
-    ".R...R...R.",
-    "..R.RRR.R..",
-    "RR.RRRRR.RR",
-    "...RRRRR...",
-    "RR.RRRRR.RR",
-    "..R.RRR.R..",
-    ".R..RRR..R.",
-    "R....R....R",
+    '.......RR...RR..............RR...RR.......',
+    '.....RRRR..RRR..............RRR..RRRR.....',
+    '....RRR....RR................RRRR..RR.....',
+    '....RRR..RRRR................RRRR..RRR....',
+    '...RRRR.RRRRR................RRRRR.RRRR...',
+    '...RRR..RRR....................RRR..RRR...',
+    '...RRR..RRR....................RRR..RRR...',
+    '...RR..RRR......................RRR...R...',
+    '.RRRR..RRR......................RRR...RR..',
+    '.RRR.RRRRR......................RRRRR.RRR.',
+    '.RRR.RRRR........................RRRR.RRR.',
+    'RRRR.RRRR........................RRRR.RRRR',
+    'RRRR.RRRR........................RRRR..RRR',
+    'RRR..RRRR........................RRRRR.RRR',
+    'RRR.RRRRRRRRRRR....R..R....RRRRRRRRRRR.RRR',
+    'RRR.RRRRRRRRRRRRR.R....R.RRRRRRRRRRRRR.RRR',
+    'RRR.RRRRRRRRRRRRRRR....RRRRRRRRRRRRRRR.RRR',
+    'RRR.RRR........RRRR.RR.RRRR........RRR.RRR',
+    'RRR........RRR..RRRRRRRRRR..RRR........RRR',
+    'RRR....RRRRRRRR.RRRRRRRRRR.RRRRRRRR....RRR',
+    'RRR....RRRRRRRR.RRRRRRRRRRRRRRRRRRR....RRR',
+    '..RRRRRRRRR...RRRRRRRRRRRRRR...RRRRRRRRRR.',
+    '...RRRRR........RRRRRRRRRR.......RRRRRR...',
+    '...RRRRR....RRRRRRRRRRRRRRRRRR...RRRRRR...',
+    '...........RRRRRRRRRRRRRRRRRRR............',
+    '...........RRR..RRRRRRRRRR..RRR...........',
+    '.........RRR...RRRRRRRRRRRR...RRR.........',
+    '........RRR..RRRRRRRRRRRRRRRR..RRR........',
+    '........RR.RRRRRR..RRRR..RRRRR.RRR........',
+    '.......RRR.RRRR...RRRRRR...RRRR.RRR.......',
+    '......RRRR.RRRR.RRRRRRRRRR.RRRR.RRRRR.....',
+    'RR....RRR..R....RRRRRRRRRR....R.RRRRRR..RR',
+    'RR..RRRR...RRR..RRRRRRRRRR..RRR..RRRRR..RR',
+    'RRRRRR.....RRR..RRRRRRRRRR..RRR.....RRRRRR',
+    'RRRRRR.....RRR..RRRRRRRRRR..RRR......RRRRR',
+    'RRRRR......RRR..RRRRRRRRRR..RRR......RRRRR',
+    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
+    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
+    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
+    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
+    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
+    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
+    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
+    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
+    '.RRRR......RRR.....R..R.....RRR......RRRR.',
+    '...RRR.....RRR..............RRR.....RRR...',
+    '...RRR.....RRR..............RRR.....RRR...',
+    '...RRR......RRR............RRR......RRR...',
+    '...RRR......RRR............RRR......RRR...',
+    '...RRR......RRR............RRR......RRR...',
+    '...RRRR.....RRR............RRR.....RRRR...',
+    '....RRR.......R............R.......RRR....',
+    '.....RR.......RRR........RRR.......RR.....',
+    '.....RR.......RRR........RRR.......RR.....',
+    '.....RRR......RRR........RRR.....RRRR.....',
+    '.......RR......RRR......RRR......RR.......',
+    '.......RRR......RR......RR......RRR.......',
+    '........RR......RR......RR......RR........',
+    '................RR......RR................',
+    '.................RR....RR.................',
+    '.................RR....RR.................',
 ]
 
 PROJECTS = {
@@ -207,16 +266,15 @@ def banner():
     out += corner_web()
 
     # Spider-Man hanging from a web line, swaying gently
-    sx, drop = 64, 96
-    hang = list(reversed(SPIDEY))
-    web_x = sx + 6 * P + P // 2 - 1
+    sx, drop = 56, 68
+    web_x = sx + 8 * P
     out.append('<g class="sway">')
-    out.append(rect(web_x, 0, 2, drop, "#d9def5", ' opacity=".8"'))
-    out += sprite(hang, sx, drop, SPIDEY_COLORS)
+    out.append(rect(web_x, 0, P, drop, THREAD))
+    out += sprite(SPIDEY, sx, drop, SPIDEY_COLORS)
     # spider-sense: short lines around the head that flash now and then
     out.append('<g class="sense">')
-    for cx, cy in [(-2, 12), (-3, 11), (-2, 16), (-3, 16), (-2, 20), (-3, 21),
-                   (14, 12), (15, 11), (14, 16), (15, 16), (14, 20), (15, 21)]:
+    for cx, cy in [(-2, 16), (-3, 15), (-2, 20), (-3, 20), (-2, 24), (-3, 25),
+                   (18, 16), (19, 15), (18, 20), (19, 20), (18, 24), (19, 25)]:
         out.append(rect(sx + cx * P, drop + cy * P, P, P, "#ffffff"))
     out.append("</g>")
     out.append("</g>")
@@ -231,7 +289,7 @@ def banner():
         ".tw2{animation:tw 3.1s steps(2) infinite .7s}"
         ".tw3{animation:tw 1.9s steps(2) infinite 1.2s}"
         "@keyframes tw{50%{opacity:.2}}"
-        f".sway{{transform-box:view-box;transform-origin:{web_x + 1}px 0;"
+        f".sway{{transform-box:view-box;transform-origin:{web_x + P // 2}px 0;"
         "animation:sway 5s ease-in-out infinite}"
         "@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}"
         ".sense{opacity:0;animation:sense 6s steps(1) infinite}"
@@ -246,15 +304,21 @@ def banner():
     )
 
 
+def emblem(x, y):
+    """The spider emblem at 1 unit per cell, smoothed so thin legs survive scaling."""
+    return ['<g shape-rendering="geometricPrecision">'] + sprite(LOGO, x, y, {"R": RED}, p=1) + ["</g>"]
+
+
 def divider():
-    h, p = 24, 2
-    lw, lh = len(LOGO[0]) * p, len(LOGO) * p
-    gap = lw // 2 + 10
-    out = [rect(0, h // 2 - 1, W // 2 - gap, 2, "#2a3358"),
-           rect(W // 2 + gap, h // 2 - 1, W // 2 - gap, 2, "#2a3358")]
-    out += sprite(LOGO, (W - lw) // 2, (h - lh) // 2, {"R": RED}, p=p)
+    # drawn at 2x, shown at W x 36
+    w, h = W * 2, 72
+    lw, lh = len(LOGO[0]), len(LOGO)
+    gap = lw // 2 + 24
+    out = [rect(0, h // 2 - 2, w // 2 - gap, 4, "#2a3358"),
+           rect(w // 2 + gap, h // 2 - 2, w // 2 - gap, 4, "#2a3358")]
+    out += emblem((w - lw) // 2, (h - lh) // 2)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" width="{W}" height="{h}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w // 2}" height="{h // 2}" '
         f'shape-rendering="crispEdges">{"".join(out)}</svg>\n'
     )
 
@@ -263,17 +327,18 @@ HEADERS = ["ABOUT", "CURRENTLY", "PROJECTS", "STACK", "STATS", "CONTRIBUTIONS", 
 
 
 def header(label):
-    h, pad, p, scale = 34, 10, 2, 3
-    lw, lh = len(LOGO[0]) * p, len(LOGO) * p
-    tx = pad + lw + 10
+    # drawn at 2x, shown 34px tall
+    h, pad, scale = 68, 20, 6
+    lw, lh = len(LOGO[0]), len(LOGO)
+    tx = pad + lw + 20
     w = tx + text_width(label, scale) + scale + pad
     ty = (h - 7 * scale) // 2
-    out = sprite(LOGO, pad, (h - lh) // 2, {"R": RED}, p=p)
-    out += text(label, tx + scale, ty + scale, scale, RED)
+    out = text(label, tx + scale, ty + scale, scale, RED)
     out += text(label, tx, ty, scale, TEXT)
+    out += emblem(pad, (h - lh) // 2)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-        f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="6" fill="{CARD}"/>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w // 2}" height="{h // 2}" '
+        f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="12" fill="{CARD}"/>'
         f'{"".join(out)}</svg>\n'
     )
 
