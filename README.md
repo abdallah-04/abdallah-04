@@ -36,13 +36,6 @@ const abdallah = {
 <img src="https://img.shields.io/badge/PostgreSQL-120b33?style=for-the-badge&logo=postgresql&logoColor=6E9CF7" alt="PostgreSQL"/>&nbsp;<img src="https://img.shields.io/badge/Firebase-120b33?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase"/>&nbsp;<img src="https://img.shields.io/badge/Git-120b33?style=for-the-badge&logo=git&logoColor=F05032" alt="Git"/>&nbsp;<img src="https://img.shields.io/badge/Linux-120b33?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux"/>&nbsp;<img src="https://img.shields.io/badge/Docker-120b33?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"/>&nbsp;<img src="https://img.shields.io/badge/Figma-120b33?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="Figma"/>
 </p>
 
-<img src="./assets/h-stats.svg" height="34" alt="Stats"/>
-
-<p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=abdallah-04&show_icons=true&count_private=true&hide_border=true&bg_color=120b33&title_color=e62429&icon_color=1e4fd8&text_color=c9d1d9" alt="GitHub stats"/>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=abdallah-04&layout=compact&hide=roff&hide_border=true&bg_color=120b33&title_color=e62429&text_color=c9d1d9" alt="Top languages"/>
-</p>
-
 <img src="./assets/h-contributions.svg" height="34" alt="Contributions"/>
 <br/><br/>
 
