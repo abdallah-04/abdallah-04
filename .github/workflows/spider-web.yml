@@ -25,12 +25,13 @@ jobs:
 
       - name: Remove the snake and stop the animation
         run: |
-          python3 tools/static_graph.py dist/spider-web-dark.svg
-          python3 tools/static_graph.py dist/spider-web.svg
+          mkdir -p public
+          python3 tools/static_graph.py dist/spider-web-dark.svg public/spider-web-dark.svg
+          python3 tools/static_graph.py dist/spider-web.svg public/spider-web.svg
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: public
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

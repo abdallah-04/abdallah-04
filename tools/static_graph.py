@@ -4,7 +4,8 @@ snk draws a snake that eats your contribution squares. This hides the snake and
 its "eaten" progress bar and stops every animation, so the graph just shows
 your contributions as they are.
 
-Usage: python tools/static_graph.py <graph.svg>
+Usage: python tools/static_graph.py <graph.svg> <out.svg>
+(snk's files are owned by root in CI, so the result goes to a new file.)
 """
 import sys
 
@@ -18,9 +19,9 @@ def freeze(svg):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1]
-    with open(path, encoding="utf-8") as f:
+    src, dst = sys.argv[1], sys.argv[2]
+    with open(src, encoding="utf-8") as f:
         svg = f.read()
-    with open(path, "w", encoding="utf-8") as f:
+    with open(dst, "w", encoding="utf-8") as f:
         f.write(freeze(svg))
-    print("froze", path)
+    print("froze", src, "->", dst)
