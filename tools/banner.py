@@ -1,4 +1,5 @@
-"""Generates the pixel-art banner, divider and project cards for the GitHub profile.
+"""Generates the profile's pixel art: banner, intro caption boxes, section headers,
+divider and project cards.
 
 Usage: python tools/banner.py assets
 """

@@ -25,7 +25,6 @@ const abdallah = {
   <a href="https://github.com/Hamzah004/ShellWeREPLit"><img src="./assets/project-shellwereplit.svg" width="49%" alt="ShellWeREPLit: a bash-like Unix shell in C with parsing, quotes, pipes, redirections, heredocs, builtins and signals"/></a>
 </p>
 
-
 <img src="./assets/h-stack.svg" height="34" alt="Stack"/>
 
 <p>
@@ -41,9 +40,8 @@ const abdallah = {
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web.svg" alt="Contribution graph animation"/>
+  <img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web.svg" alt="Contribution graph"/>
 </picture>
-
 
 <img src="./assets/divider.svg" width="100%"/>
 

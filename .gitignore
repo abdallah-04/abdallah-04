@@ -1,2 +1,4 @@
 *.pdf
 assets/*.jpg
+*.jfif
+__pycache__/
