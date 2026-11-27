@@ -310,7 +310,7 @@ def banner():
     out += ctext("ABDALLAH", 82, 7, RED)
     out.append("</g>")
     out += ctext("ABDALLAH", 82, 7, TEXT, shadow=INK)
-    out += ctext("SOFTWARE ENGINEER / 42 AMMAN", 150, 3, SUB)
+    out += ctext("SOFTWARE ENGINEER", 150, 3, SUB)
 
     style = (
         "<style>"
