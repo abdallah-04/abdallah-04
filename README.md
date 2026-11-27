@@ -13,7 +13,7 @@ const abdallah = {
   role:    "Software Engineer",
   school:  ["42 Amman", "B.Sc. Computer Science @ Al-Balqa Applied University"],
   work:    "Full Stack Developer @ Crown Prince Foundation",
-  focus:   ["React Native", "TypeScript", "C & Linux system programming"],
+  focus:   ["React Native", "Next.js", "NestJS", "TypeScript", "C & Linux system programming"],
   backend: ["Node.js", "NestJS", "Strapi", "Firebase", "PostgreSQL"],
 };
 ```
