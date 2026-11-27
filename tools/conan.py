@@ -19,7 +19,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from banner import INTRO, PROJECTS, typewriter_css  # noqa: E402
+from banner import PROJECTS, typewriter_css  # noqa: E402
 from lettering import Lettering  # noqa: E402
 
 BLACK, WHITE, G1, G2, G3 = "#0a0a0a", "#f5f5f5", "#2a2a2a", "#8a8a8a", "#cfcfcf"
@@ -32,6 +32,12 @@ BOLD = Lettering(os.path.join(FONTS, "CourierPrime-Bold.ttf"), "b")
 letters, measure, wrap = TYPE.letters, TYPE.measure, TYPE.wrap
 
 QUOTE = "THERE IS ONLY ONE TRUTH!"
+# adapted from the opening monologue of each Detective Conan episode
+CONAN_INTRO = [
+    "I'm Abdallah Al-Mufleh, software engineer and student at 42 Amman.",
+    "I build mobile and web apps with React Native, Next.js and NestJS.",
+    "My tools may change, but my mind stays the same: every bug has a cause, and there is only one truth.",
+]
 HEADERS = ["PROJECTS", "STACK", "CONTRIBUTIONS", "CONTACT"]
 
 
@@ -194,7 +200,7 @@ def quote(s=QUOTE, size=22):
 if __name__ == "__main__":
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "assets/conan"
     os.makedirs(out_dir, exist_ok=True)
-    files = {"banner.svg": banner(), "intro.svg": intro(INTRO), "about-tab.svg": about_tab(),
+    files = {"banner.svg": banner(), "intro.svg": intro(CONAN_INTRO), "about-tab.svg": about_tab(),
              "divider.svg": divider(), "quote.svg": quote()}
     files.update({f"h-{h.lower()}.svg": header(h) for h in HEADERS})
     files.update({f"project-{slug}.svg": case_card(i + 1, *p) for i, (slug, p) in enumerate(PROJECTS.items())})
