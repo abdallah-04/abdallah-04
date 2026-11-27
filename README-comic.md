@@ -8,15 +8,7 @@
 
 <img src="./assets/comic/h-about.svg" height="44" alt="About"/>
 
-```js
-const abdallah = {
-  role:    "Software Engineer",
-  school:  ["42 Amman", "B.Sc. Computer Science @ Al-Balqa Applied University"],
-  work:    "Full Stack Developer @ Crown Prince Foundation",
-  focus:   ["React Native", "Next.js", "NestJS", "TypeScript", "C & Linux system programming"],
-  backend: ["Node.js", "NestJS", "Strapi", "Firebase", "PostgreSQL"],
-};
-```
+<img src="./assets/comic/about.svg" width="100%" alt="Secret file: role Software Engineer; school 42 Amman and B.Sc. Computer Science at Al-Balqa Applied University; work Full Stack Developer at Crown Prince Foundation; focus React Native, Next.js, NestJS, TypeScript, C and Linux system programming; backend Node.js, NestJS, Strapi, Firebase, PostgreSQL"/>
 
 <img src="./assets/comic/h-projects.svg" height="44" alt="Projects"/>
 

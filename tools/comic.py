@@ -243,6 +243,52 @@ def card(title, desc, tags):
     return svg(W, H, out, defs)
 
 
+ABOUT = [
+    ("ROLE", "Software Engineer"),
+    ("SCHOOL", "42 Amman / B.Sc. Computer Science @ Al-Balqa Applied University"),
+    ("WORK", "Full Stack Developer @ Crown Prince Foundation"),
+    ("FOCUS", "React Native / Next.js / NestJS / TypeScript / C & Linux system programming"),
+    ("BACKEND", "Node.js / NestJS / Strapi / Firebase / PostgreSQL"),
+]
+
+
+def about_card(fields, name="ABDALLAH AL-MUFLEH"):
+    """A comic 'secret file': red title bar, then one labelled row per field."""
+    W, bar, size, lh = 820, 50, 18, 24
+    lx, lw, vx = 22, 104, 148  # label tag x / width, value x
+    rows = [(label, wrap(value.upper(), size, W - vx - 30)) for label, value in fields]
+    H = bar + 18 + sum(len(lines) * lh + 18 for _, lines in rows) + 6
+    inner_w, inner_h = W - 14, H - 14  # leave room for the hard shadow
+    defs = halftone_defs(step=6, r=1.1, opacity=.14)
+    defs += f'<clipPath id="bar"><rect x="3" y="3" width="{inner_w - 6}" height="{bar - 2}"/></clipPath>'
+    out = [f'<rect x="10" y="10" width="{inner_w}" height="{inner_h}" fill="{INK}"/>',
+           f'<rect x="3" y="3" width="{inner_w - 6}" height="{inner_h - 6}" fill="{PAPER}"/>',
+           f'<rect x="3" y="3" width="{inner_w - 6}" height="{inner_h - 6}" fill="url(#dots)"/>',
+           f'<rect x="3" y="3" width="{inner_w - 6}" height="{bar}" fill="{RED}"/>',
+           f'<rect x="3" y="{bar + 1}" width="{inner_w - 6}" height="4" fill="{INK}"/>',
+           '<g clip-path="url(#bar)">']
+    out += action_lines(inner_w - 60, 28, 16, 4, 90, seed=11, width=(2, 6), opacity=.35)
+    out.append("</g>")
+    out.append(letters(f"SECRET FILE: {name}", 20, 40, 30, YELLOW, stroke=INK, stroke_w=5))
+    # a "TOP SECRET" stamp on the title bar
+    sx, sy = inner_w - 150, 12
+    out += [f'<g transform="rotate(-7 {sx + 60} {sy + 15})" opacity=".9">',
+            f'<rect x="{sx}" y="{sy}" width="122" height="30" fill="none" stroke="{PAPER}" stroke-width="3"/>',
+            letters("TOP SECRET", sx + 61, sy + 23, 20, PAPER, anchor="middle"), "</g>"]
+    y = bar + 18
+    for i, (label, lines) in enumerate(rows):
+        rh = len(lines) * lh
+        if i:
+            out.append(f'<rect x="18" y="{y - 10}" width="{inner_w - 42}" height="2" fill="{INK}" fill-opacity=".35"/>')
+        out += [f'<rect x="{lx}" y="{y - 1}" width="{lw}" height="26" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5"/>',
+                letters(label, lx + lw / 2, y + 19, 17, INK, anchor="middle")]
+        for j, ln in enumerate(lines):
+            out.append(letters(ln, vx, y + 19 + j * lh, size, INK))
+        y += rh + 18
+    out.append(f'<rect x="3" y="3" width="{inner_w - 6}" height="{inner_h - 6}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    return svg(W, H, out, defs)
+
+
 def divider():
     # yellow zigzag inside an ink outline, so it shows on GitHub's light and dark pages
     W, H, mid = 900, 40, 450
@@ -263,7 +309,8 @@ HEADERS = ["ABOUT", "PROJECTS", "STACK", "CONTRIBUTIONS", "CONTACT"]
 if __name__ == "__main__":
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "assets/comic"
     os.makedirs(out_dir, exist_ok=True)
-    files = {"banner.svg": banner(), "intro.svg": intro(INTRO), "divider.svg": divider()}
+    files = {"banner.svg": banner(), "intro.svg": intro(INTRO), "about.svg": about_card(ABOUT),
+             "divider.svg": divider()}
     files.update({f"h-{h.lower()}.svg": header(h) for h in HEADERS})
     files.update({f"project-{slug}.svg": card(*p) for slug, p in PROJECTS.items()})
     for name, content in files.items():
