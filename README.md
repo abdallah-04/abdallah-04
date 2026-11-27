@@ -18,13 +18,6 @@ const abdallah = {
 };
 ```
 
-<img src="./assets/h-currently.svg" height="34" alt="Currently"/>
-
-- **Building** · Rafeeq — learning-support platform (React Native + TypeScript)
-- **At 42** · Common Core — Minishell, Philosophers, pipex
-- **Wins** · 42 × CAVT Hackathon winner · AI Olympiad, 8th in Algorithms & Math
-- **Practice** · 400+ Codeforces problems · IEEEXtreme 2024 ambassador · JCPC 2024
-
 <img src="./assets/h-projects.svg" height="34" alt="Projects"/>
 
 <p>
