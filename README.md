@@ -22,7 +22,7 @@ const abdallah = {
 
 <p>
   <a href="https://github.com/abdallah-04/Rafeeq"><img src="./assets/project-rafeeq.svg" width="49%" alt="Rafeeq: educational platform connecting parents, teachers and schools for children with learning difficulties"/></a>
-  <a href="https://github.com/abdallah-04/solving_Sudoku_Image"><img src="./assets/project-sudoku.svg" width="49%" alt="Sudoku Solver: reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking"/></a>
+  <a href="https://github.com/Hamzah004/ShellWeREPLit"><img src="./assets/project-shellwereplit.svg" width="49%" alt="ShellWeREPLit: a bash-like Unix shell in C with parsing, quotes, pipes, redirections, heredocs, builtins and signals"/></a>
 </p>
 
 <div align="center">

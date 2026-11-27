@@ -149,9 +149,9 @@ PROJECTS = {
     "rafeeq": ("RAFEEQ",
                "Educational platform connecting parents, teachers and schools for children with learning difficulties.",
                "React Native · TypeScript · Strapi"),
-    "sudoku": ("SUDOKU SOLVER",
-               "Reads a sudoku from a photo with OpenCV + Tesseract OCR and solves it with backtracking.",
-               "Python · OpenCV · OCR"),
+    "shellwereplit": ("SHELLWEREPLIT",
+                      "A bash-like Unix shell in C: parsing, quotes, pipes, redirections, heredocs, builtins and signals.",
+                      "C · POSIX · Unix · 42 team project"),
 }
 
 
