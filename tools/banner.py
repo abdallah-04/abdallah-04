@@ -44,6 +44,7 @@ FONT = {
     'Y': ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     '4': ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
     '2': ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    '-': ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
     '/': ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
     ' ': ["00000"] * 7,
 }
@@ -239,7 +240,7 @@ def corner_web():
     return out
 
 
-def banner():
+def banner(name="ABDALLAH AL-MUFLEH", scale=4, name_y=104):
     rnd = random.Random(42)
     out = []
 
@@ -306,11 +307,11 @@ def banner():
     # name + role
     # name with a Spider-Verse glitch: red/blue copies that jump apart every few seconds
     out.append('<g class="gB">')
-    out += ctext("ABDALLAH", 82, 7, BLUE)
+    out += ctext(name, name_y, scale, BLUE)
     out.append('</g><g class="gR">')
-    out += ctext("ABDALLAH", 82, 7, RED)
+    out += ctext(name, name_y, scale, RED)
     out.append("</g>")
-    out += ctext("ABDALLAH", 82, 7, TEXT, shadow=INK)
+    out += ctext(name, name_y, scale, TEXT, shadow=INK)
     out += ctext("SOFTWARE ENGINEER", 150, 3, SUB)
 
     style = (
