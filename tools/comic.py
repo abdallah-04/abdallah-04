@@ -170,19 +170,36 @@ def banner(name="ABDALLAH AL-MUFLEH"):
            f'<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#edge)"/>']
     out += action_lines(cx, cy, 56, 120, 1000, seed=3, opacity=.7)
     # the comic Spider-Man as a tilted panel with an ink frame and a hard shadow
-    out += [f'<g transform="rotate(-3 {cx} {cy})">',
+    # (the outer group takes the "jolt" animation; the inner one keeps the tilt)
+    out += ['<g class="jolt">', f'<g transform="rotate(-3 {cx} {cy})">',
             f'<rect x="{px + 7}" y="{py + 7}" width="{side}" height="{side}" fill="{INK}"/>',
             f'<image x="{px}" y="{py}" width="{side}" height="{side}" href="{hero(side * 2)}"/>',
             f'<rect x="{px}" y="{py}" width="{side}" height="{side}" fill="none" stroke="{INK}" stroke-width="6"/>',
-            "</g>"]
-    out.append(bolt([(262, 40), (284, 26), (280, 42), (304, 30)]))
-    out.append(bolt([(270, 84), (298, 78), (288, 92), (318, 88)]))
+            "</g></g>"]
+    # spider-sense: the bolts flash and shake one after another every few seconds
+    bolts = [[(262, 40), (284, 26), (280, 42), (304, 30)],
+             [(270, 84), (298, 78), (288, 92), (318, 88)],
+             [(236, 24), (250, 12), (252, 24), (268, 14)]]
+    for i, pts in enumerate(bolts):
+        out.append(f'<g class="ss" style="animation-delay:{i * .09:.2f}s">{bolt(pts, w=5 if i < 2 else 4)}</g>')
     # title: ink shadow, then yellow letters with a thick ink outline
     size, tx, ty = 64, 600, 152
     out.append(letters(name, tx + 6, ty + 6, size, INK, anchor="middle"))
     out.append(letters(name, tx, ty, size, YELLOW, stroke=INK, stroke_w=7, anchor="middle"))
     out.append("</g>")
     out.append(f'<rect x="3" y="3" width="{W - 6}" height="{H - 6}" fill="none" stroke="{INK}" stroke-width="6"/>')
+    defs += (
+        "<style>"
+        ".ss{transform-box:fill-box;transform-origin:center;opacity:0;animation:tingle 4s linear infinite}"
+        "@keyframes tingle{0%,58%{opacity:0;transform:scale(.6)}"
+        "62%{opacity:1;transform:scale(1.18) rotate(-6deg)}66%{transform:scale(.95) rotate(4deg)}"
+        "70%{transform:scale(1.1) rotate(-3deg)}74%,86%{opacity:1;transform:scale(1)}"
+        "92%,100%{opacity:0;transform:scale(.8)}}"
+        ".jolt{animation:jolt 4s linear infinite}"
+        "@keyframes jolt{0%,60%,70%,100%{transform:translate(0,0)}"
+        "62%{transform:translate(-3px,2px)}64%{transform:translate(3px,-2px)}66%{transform:translate(-2px,1px)}"
+        "68%{transform:translate(1px,0)}}"
+        "</style>")
     return svg(W, H, out, defs)
 
 
