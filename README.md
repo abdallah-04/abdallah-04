@@ -44,7 +44,7 @@ const abdallah = {
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=abdallah-04&layout=compact&hide=roff&hide_border=true&bg_color=120b33&title_color=e62429&text_color=c9d1d9" alt="Top languages"/>
 </p>
 
-<img src="https://streak-stats.demolab.com?user=abdallah-04&hide_border=true&background=120B33&ring=E62429&fire=1E4FD8&currStrNum=EEF1FF&sideNums=EEF1FF&currStrLabel=E62429&sideLabels=8E9BD0&dates=8E9BD0&stroke=1E4FD8" alt="Contribution streak"/>
+<img src="https://streak-stats.demolab.com?user=abdallah-04&hide_border=true&background=120B33&ring=E62429&fire=1E4FD8&currStreakNum=FFFFFF&sideNums=EEF1FF&currStreakLabel=E62429&sideLabels=8E9BD0&dates=8E9BD0&stroke=1E4FD8" alt="Contribution streak"/>
 
 <br/><br/>
 

@@ -80,70 +80,93 @@ SPIDEY = [
 THREAD = "#c9cede"
 SPIDEY_COLORS = {"K": INK, "R": RED, "B": BLUE, "W": "#e8e8ee", "G": THREAD}
 
-# Spider emblem, drawn at 2x and scaled down where it is used.
+# Spider emblem from the suit (R = red, D = dark-red outline), scaled to fit where it is used.
 LOGO = [
-    '.......RR...RR..............RR...RR.......',
-    '.....RRRR..RRR..............RRR..RRRR.....',
-    '....RRR....RR................RRRR..RR.....',
-    '....RRR..RRRR................RRRR..RRR....',
-    '...RRRR.RRRRR................RRRRR.RRRR...',
-    '...RRR..RRR....................RRR..RRR...',
-    '...RRR..RRR....................RRR..RRR...',
-    '...RR..RRR......................RRR...R...',
-    '.RRRR..RRR......................RRR...RR..',
-    '.RRR.RRRRR......................RRRRR.RRR.',
-    '.RRR.RRRR........................RRRR.RRR.',
-    'RRRR.RRRR........................RRRR.RRRR',
-    'RRRR.RRRR........................RRRR..RRR',
-    'RRR..RRRR........................RRRRR.RRR',
-    'RRR.RRRRRRRRRRR....R..R....RRRRRRRRRRR.RRR',
-    'RRR.RRRRRRRRRRRRR.R....R.RRRRRRRRRRRRR.RRR',
-    'RRR.RRRRRRRRRRRRRRR....RRRRRRRRRRRRRRR.RRR',
-    'RRR.RRR........RRRR.RR.RRRR........RRR.RRR',
-    'RRR........RRR..RRRRRRRRRR..RRR........RRR',
-    'RRR....RRRRRRRR.RRRRRRRRRR.RRRRRRRR....RRR',
-    'RRR....RRRRRRRR.RRRRRRRRRRRRRRRRRRR....RRR',
-    '..RRRRRRRRR...RRRRRRRRRRRRRR...RRRRRRRRRR.',
-    '...RRRRR........RRRRRRRRRR.......RRRRRR...',
-    '...RRRRR....RRRRRRRRRRRRRRRRRR...RRRRRR...',
-    '...........RRRRRRRRRRRRRRRRRRR............',
-    '...........RRR..RRRRRRRRRR..RRR...........',
-    '.........RRR...RRRRRRRRRRRR...RRR.........',
-    '........RRR..RRRRRRRRRRRRRRRR..RRR........',
-    '........RR.RRRRRR..RRRR..RRRRR.RRR........',
-    '.......RRR.RRRR...RRRRRR...RRRR.RRR.......',
-    '......RRRR.RRRR.RRRRRRRRRR.RRRR.RRRRR.....',
-    'RR....RRR..R....RRRRRRRRRR....R.RRRRRR..RR',
-    'RR..RRRR...RRR..RRRRRRRRRR..RRR..RRRRR..RR',
-    'RRRRRR.....RRR..RRRRRRRRRR..RRR.....RRRRRR',
-    'RRRRRR.....RRR..RRRRRRRRRR..RRR......RRRRR',
-    'RRRRR......RRR..RRRRRRRRRR..RRR......RRRRR',
-    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
-    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
-    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
-    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
-    '.RRRR......RRR....RRRRRR....RRR......RRRR.',
-    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
-    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
-    '.RRRR......RRR.....RRRR.....RRR......RRRR.',
-    '.RRRR......RRR.....R..R.....RRR......RRRR.',
-    '...RRR.....RRR..............RRR.....RRR...',
-    '...RRR.....RRR..............RRR.....RRR...',
-    '...RRR......RRR............RRR......RRR...',
-    '...RRR......RRR............RRR......RRR...',
-    '...RRR......RRR............RRR......RRR...',
-    '...RRRR.....RRR............RRR.....RRRR...',
-    '....RRR.......R............R.......RRR....',
-    '.....RR.......RRR........RRR.......RR.....',
-    '.....RR.......RRR........RRR.......RR.....',
-    '.....RRR......RRR........RRR.....RRRR.....',
-    '.......RR......RRR......RRR......RR.......',
-    '.......RRR......RR......RR......RRR.......',
-    '........RR......RR......RR......RR........',
-    '................RR......RR................',
-    '.................RR....RR.................',
-    '.................RR....RR.................',
+    '........D..........................................................D........',
+    '........DD........................................................DD........',
+    '........DRDD....................................................DDRD........',
+    '........DRRDD..................................................DDRRD........',
+    '........DRRDD..................................................DRRRD........',
+    '........DRRRD..................................................DRRRD........',
+    '........DRRRD..................................................DRRRD........',
+    '........DRRRD..................................................DRRRD........',
+    '........DRRDD.....D......................................D.....DRRRD........',
+    '........DRRRD.....RDD..................................DDR.....DRRRD........',
+    '........DRRRD.....DRDD................................DDRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRDD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRDD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRDD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRDD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRD................................DRRD.....DRRRD........',
+    '........DRRRD.....DRRRD..............................DRRRD.....DRRRD........',
+    '........DRRRD.....DRRRRDD..........DDDDDD..........DDRRRRD.....DRRRD........',
+    '........DRRRRD....DRRRRRRD.......DDRRRRRRDD.......DRRRRRRD....DRRRRD........',
+    '........DDRRRRDD...DDRRRRRD.....DRRRRRRRRRRD.....DRRRRRDD...DDRRRRRD........',
+    '........DDDRRRRRD....DRRRRD....DRRRRRRRRRRRRD....DRRRDD....DRRRRRDDD........',
+    '..........DDRRRRRDD...DRRRD...DRRRRRRRRRRRRRRD...DRRRD...DDRRRRRDD..........',
+    '............DDRRRRRD..DRRRD..DRRRRRRRRRRRRRRRDD..DRRDD..DRRRRRDD............',
+    '.............DDRRRRD..DRRRD..DRRRRRRRRRRRRRRRRD..DRRDD..DRRRRDD.............',
+    '...............DDRRD..DRRRD.DRRRRRRRRRRRRRRRRRRD.DRRDD..DRRDD...............',
+    '................DRRD..DRRRD.DRRRRRRRRRRRRRRRRRDD.DRRDD..DRRD................',
+    '..............DDRRRD..DRRRD.DRRRRRRRRRRRRRRRRRDD.DRRDD..DRRRDD..............',
+    '............DDRRRRRD..DRRRD.DRRRRRRRRRRRRRRRRRDD.DRRDD..DRRRRRDD............',
+    '...........DRRRRRDDD..DRRRD.DRRRRRRRRRRRRRRRRRDD.DRRDD..DDDRRRRRD...........',
+    '.........DDRRRRRDD...DDRRRD..DRRRRRRRRRRRRRRRDD..DRRRDD...DDDRRRRDD.........',
+    '.......DDRRRRRDD....DRRRRRD..DRRRRRRRRRRRRRRRDD..DRRRRRD....DDRRRRRDD.......',
+    '.....DDRRRRRDD....DDRRRRDDD...DRRRRRRRRRRRRRDD...DDDDRRRDD....DDRRRRRDD.....',
+    '...DDRRRRRDDD....DRRRRRDD.....DRRRRRRRRRRRRRDD.....DDDRRRRD....DDDRRRRRDD...',
+    '..DRRRRRRDD....DDRRRRDD.....DDRRRRRRRRRRRRRRRRDD.....DDRRRRDD....DDRRRRRRD..',
+    'DDRRRRRDD....DDRRRRRDD.....DRRRRRRRRRRRRRRRRRRRRD.....DDDRRRRDD....DDRRRRRDD',
+    'DRRRRDD....DDRRRRDDD.....DDRRRRRRRRRRRRRRRRRRRRRRDD.....DDDRRRRDD....DDRRRRD',
+    'DRRRDD....DRRRRRRD.....DDRRRRRRRRRRRRRRRRRRRRRRRRRRDD.....DRRRRRRD....DDRRRD',
+    'DRRRD.....DRRRDDD.....DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD.....DDDRRRD.....DRRRD',
+    'DRRRD.....DRRDD.....DDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD.....DDRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRDD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRDD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRRD.....DRRD......DRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DRRRD',
+    'DRRDD.....DRRD......DDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDD......DRRD.....DDRRD',
+    'DRRDD.....DRRD........DDDRRRRRRRRRRRRRRRRRRRRRRRRRRDDD........DRRD.....DDRRD',
+    'DRRRD.....DRRD.........DDDDRRRRRRRRRRRRRRRRRRRRRRDRDD.........DRRD.....DDRRD',
+    'DRRRD.....DRRD...........DDDDRRRRRRRRRRRRRRRRRRRDDD...........DRRD.....DDRRD',
+    'DRRRD.....DRRD.............DDDDRRRRRRRRRRRRRRDDDD.............DDRD.....DDRRD',
+    'DRRRD.....DDD................DDDDRRRRRRRRRRDRDD................DDD.....DDRRD',
+    'DRRDD.....DD...................DDDRRRRRRRRDDD...................DD.....DDRRD',
+    'DRRDD.....D......................DRRRRRRRRD......................D.....DDRRD',
+    'DRRDD.............................DDDRRDDD.............................DDRRD',
+    'DRRDD..............................DDDDDD..............................DDRRD',
+    'DRRDD................................DD................................DDRRD',
+    'DRRDD..................................................................DDRRD',
+    'DRDD....................................................................DDRD',
+    'DDD......................................................................DDD',
+    'DD........................................................................DD',
+    'D..........................................................................D',
 ]
+LOGO_COLORS = {"R": RED, "D": "#b3141a"}
+
 
 PROJECTS = {
     "rafeeq": ("RAFEEQ",
@@ -304,19 +327,35 @@ def banner():
     )
 
 
-def emblem(x, y):
-    """The spider emblem at 1 unit per cell, smoothed so thin legs survive scaling."""
-    return ['<g shape-rendering="geometricPrecision">'] + sprite(LOGO, x, y, {"R": RED}, p=1) + ["</g>"]
+def emblem(x, y, height):
+    """The spider emblem scaled to `height`, one rect per same-color run, smoothed when scaled."""
+    k = height / len(LOGO)
+    runs = []
+    for r, row in enumerate(LOGO):
+        c = 0
+        while c < len(row):
+            ch, start = row[c], c
+            while c < len(row) and row[c] == ch:
+                c += 1
+            if ch in LOGO_COLORS:
+                # a little overlap hides hairline seams once the group is scaled down
+                runs.append(rect(start, r, c - start + .3, 1.3, LOGO_COLORS[ch]))
+    return [f'<g transform="translate({x} {y}) scale({k:.4f})" shape-rendering="geometricPrecision">'] + runs + ["</g>"]
+
+
+def emblem_width(height):
+    return round(len(LOGO[0]) * height / len(LOGO))
 
 
 def divider():
     # drawn at 2x, shown at W x 36
     w, h = W * 2, 72
-    lw, lh = len(LOGO[0]), len(LOGO)
+    lh = 60
+    lw = emblem_width(lh)
     gap = lw // 2 + 24
     out = [rect(0, h // 2 - 2, w // 2 - gap, 4, "#2a3358"),
            rect(w // 2 + gap, h // 2 - 2, w // 2 - gap, 4, "#2a3358")]
-    out += emblem((w - lw) // 2, (h - lh) // 2)
+    out += emblem((w - lw) // 2, (h - lh) // 2, lh)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w // 2}" height="{h // 2}" '
         f'shape-rendering="crispEdges">{"".join(out)}</svg>\n'
@@ -329,13 +368,14 @@ HEADERS = ["ABOUT", "PROJECTS", "STACK", "STATS", "CONTRIBUTIONS", "CONTACT"]
 def header(label):
     # drawn at 2x, shown 34px tall
     h, pad, scale = 68, 20, 6
-    lw, lh = len(LOGO[0]), len(LOGO)
+    lh = 52
+    lw = emblem_width(lh)
     tx = pad + lw + 20
     w = tx + text_width(label, scale) + scale + pad
     ty = (h - 7 * scale) // 2
     out = text(label, tx + scale, ty + scale, scale, RED)
     out += text(label, tx, ty, scale, TEXT)
-    out += emblem(pad, (h - lh) // 2)
+    out += emblem(pad, (h - lh) // 2, lh)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w // 2}" height="{h // 2}" '
         f'shape-rendering="crispEdges"><rect width="{w}" height="{h}" rx="12" fill="{CARD}"/>'
