@@ -31,6 +31,8 @@ EMBLEM_IMG = os.path.join(ASSETS, "commic icon.jfif")
 
 LETTERING = Lettering(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Bangers-Regular.ttf"))
 measure, letters, wrap = LETTERING.measure, LETTERING.letters, LETTERING.wrap
+# easier-to-read comic font (Comic Neue, SIL Open Font License) for small body text on cards
+BODY = Lettering(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "ComicNeue-Bold.ttf"), "c")
 
 
 # ---------------------------------------------------------------- images
@@ -103,7 +105,7 @@ def bolt(points, w=5):
 
 
 def svg(w, h, body, defs=""):
-    glyphs = LETTERING.flush_defs()
+    glyphs = LETTERING.flush_defs() + BODY.flush_defs()
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
             f'<defs>{glyphs}{defs}</defs>{"".join(body)}</svg>\n')
 
@@ -126,12 +128,15 @@ def banner(name="ABDALLAH AL-MUFLEH"):
             f'<image x="{px}" y="{py}" width="{side}" height="{side}" href="{hero(side * 2)}"/>',
             f'<rect x="{px}" y="{py}" width="{side}" height="{side}" fill="none" stroke="{INK}" stroke-width="6"/>',
             "</g></g>"]
-    # spider-sense: the bolts flash and shake one after another every few seconds
-    bolts = [[(262, 40), (284, 26), (280, 42), (304, 30)],
-             [(270, 84), (298, 78), (288, 92), (318, 88)],
-             [(236, 24), (250, 12), (252, 24), (268, 14)]]
+    # spider-sense: five bolts around the panel flash and shake one after another
+    zig = lambda x, y, dx, dy: [(x, y), (x + dx, y + dy), (x + dx * .8, y + dy * 2.2), (x + dx * 1.9, y + dy * 1.4)]
+    bolts = [zig(238, 46, 14, -10),    # at the top-right corner
+             zig(258, 56, 20, -14),    # then fanning down the right side
+             zig(270, 96, 24, -6),
+             zig(268, 140, 24, 4),
+             zig(262, 184, 20, 10)]
     for i, pts in enumerate(bolts):
-        out.append(f'<g class="ss" style="animation-delay:{i * .09:.2f}s">{bolt(pts, w=5 if i < 2 else 4)}</g>')
+        out.append(f'<g class="ss" style="animation-delay:{i * .06:.2f}s">{bolt(pts, w=7)}</g>')
     # title: ink shadow, then yellow letters with a thick ink outline
     size, tx, ty = 64, 600, 152
     out.append(letters(name, tx + 6, ty + 6, size, INK, anchor="middle"))
@@ -140,15 +145,16 @@ def banner(name="ABDALLAH AL-MUFLEH"):
     out.append(f'<rect x="3" y="3" width="{W - 6}" height="{H - 6}" fill="none" stroke="{INK}" stroke-width="6"/>')
     defs += (
         "<style>"
-        ".ss{transform-box:fill-box;transform-origin:center;opacity:0;animation:tingle 4s linear infinite}"
-        "@keyframes tingle{0%,58%{opacity:0;transform:scale(.6)}"
-        "62%{opacity:1;transform:scale(1.18) rotate(-6deg)}66%{transform:scale(.95) rotate(4deg)}"
-        "70%{transform:scale(1.1) rotate(-3deg)}74%,86%{opacity:1;transform:scale(1)}"
+        ".ss{transform-box:fill-box;transform-origin:center;opacity:0;animation:tingle 2.5s linear infinite}"
+        "@keyframes tingle{0%,48%{opacity:0;transform:scale(.6)}"
+        "53%{opacity:1;transform:scale(1.25) rotate(-8deg)}58%{transform:scale(.92) rotate(5deg)}"
+        "63%{transform:scale(1.12) rotate(-3deg)}68%,84%{opacity:1;transform:scale(1)}"
         "92%,100%{opacity:0;transform:scale(.8)}}"
-        ".jolt{animation:jolt 4s linear infinite}"
-        "@keyframes jolt{0%,60%,70%,100%{transform:translate(0,0)}"
-        "62%{transform:translate(-3px,2px)}64%{transform:translate(3px,-2px)}66%{transform:translate(-2px,1px)}"
-        "68%{transform:translate(1px,0)}}"
+        ".jolt{transform-box:fill-box;transform-origin:center;animation:jolt 2.5s linear infinite}"
+        "@keyframes jolt{0%,50%,66%,100%{transform:translate(0,0) rotate(0)}"
+        "52%{transform:translate(-7px,4px) rotate(-1deg)}55%{transform:translate(7px,-4px) rotate(1deg)}"
+        "58%{transform:translate(-5px,2px) rotate(-.6deg)}61%{transform:translate(3px,-1px)}"
+        "64%{transform:translate(-1px,0)}}"
         "</style>")
     return svg(W, H, out, defs)
 
@@ -200,12 +206,12 @@ def card(title, desc, tags):
     out.append('<g clip-path="url(#bar)">')
     out += action_lines(W - 40, 25, 14, 4, 60, seed=len(title), width=(2, 5), opacity=.35)
     out.append("</g>")
-    for i, ln in enumerate(wrap(desc.upper(), 16, W - 40)[:3]):
-        out.append(letters(ln, 20, 76 + i * 20, 16, INK))
+    for i, ln in enumerate(BODY.wrap(desc, 15, W - 40)[:3]):
+        out.append(BODY.letters(ln, 20, 74 + i * 20, 15, INK))
     tags = tags.replace("·", " / ")
-    tw = measure(tags, 13) + 24
+    tw = BODY.measure(tags, 13) + 24
     out += [f'<rect x="16" y="{H - 38}" width="{tw:.1f}" height="24" rx="12" fill="#fff" stroke="{INK}" stroke-width="2.5"/>',
-            letters(tags, 28, H - 21, 13, BLUE)]
+            BODY.letters(tags, 28, H - 21, 13, BLUE)]
     out.append(f'<rect x="3" y="3" width="{W - 6}" height="{H - 6}" fill="none" stroke="{INK}" stroke-width="5"/>')
     return svg(W, H, out, defs)
 
@@ -223,7 +229,7 @@ def about_card(fields, name="ABDALLAH AL-MUFLEH"):
     """A comic 'secret file': red title bar, then one labelled row per field."""
     W, bar, size, lh = 820, 50, 18, 24
     lx, lw, vx = 22, 104, 148  # label tag x / width, value x
-    rows = [(label, wrap(value.upper(), size, W - vx - 30)) for label, value in fields]
+    rows = [(label, BODY.wrap(value, size, W - vx - 30)) for label, value in fields]
     H = bar + 18 + sum(len(lines) * lh + 18 for _, lines in rows) + 6
     inner_w, inner_h = W - 14, H - 14  # leave room for the hard shadow
     defs = halftone_defs(step=6, r=1.1, opacity=.14)
@@ -250,7 +256,7 @@ def about_card(fields, name="ABDALLAH AL-MUFLEH"):
         out += [f'<rect x="{lx}" y="{y - 1}" width="{lw}" height="26" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5"/>',
                 letters(label, lx + lw / 2, y + 19, 17, INK, anchor="middle")]
         for j, ln in enumerate(lines):
-            out.append(letters(ln, vx, y + 19 + j * lh, size, INK))
+            out.append(BODY.letters(ln, vx, y + 18 + j * lh, size, INK))
         y += rh + 18
     out.append(f'<rect x="3" y="3" width="{inner_w - 6}" height="{inner_h - 6}" fill="none" stroke="{INK}" stroke-width="5"/>')
     return svg(W, H, out, defs)
