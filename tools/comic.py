@@ -128,15 +128,12 @@ def banner(name="ABDALLAH AL-MUFLEH"):
             f'<image x="{px}" y="{py}" width="{side}" height="{side}" href="{hero(side * 2)}"/>',
             f'<rect x="{px}" y="{py}" width="{side}" height="{side}" fill="none" stroke="{INK}" stroke-width="6"/>',
             "</g></g>"]
-    # spider-sense: five bolts around the panel flash and shake one after another
-    zig = lambda x, y, dx, dy: [(x, y), (x + dx, y + dy), (x + dx * .8, y + dy * 2.2), (x + dx * 1.9, y + dy * 1.4)]
-    bolts = [zig(238, 46, 14, -10),    # at the top-right corner
-             zig(258, 56, 20, -14),    # then fanning down the right side
-             zig(270, 96, 24, -6),
-             zig(268, 140, 24, 4),
-             zig(262, 184, 20, 10)]
+    # spider-sense: the bolts flash and shake one after another every few seconds
+    bolts = [[(262, 40), (284, 26), (280, 42), (304, 30)],
+             [(270, 84), (298, 78), (288, 92), (318, 88)],
+             [(236, 24), (250, 12), (252, 24), (268, 14)]]
     for i, pts in enumerate(bolts):
-        out.append(f'<g class="ss" style="animation-delay:{i * .06:.2f}s">{bolt(pts, w=7)}</g>')
+        out.append(f'<g class="ss" style="animation-delay:{i * .09:.2f}s">{bolt(pts, w=5 if i < 2 else 4)}</g>')
     # title: ink shadow, then yellow letters with a thick ink outline
     size, tx, ty = 64, 600, 152
     out.append(letters(name, tx + 6, ty + 6, size, INK, anchor="middle"))
@@ -145,16 +142,16 @@ def banner(name="ABDALLAH AL-MUFLEH"):
     out.append(f'<rect x="3" y="3" width="{W - 6}" height="{H - 6}" fill="none" stroke="{INK}" stroke-width="6"/>')
     defs += (
         "<style>"
-        ".ss{transform-box:fill-box;transform-origin:center;opacity:0;animation:tingle 2.5s linear infinite}"
-        "@keyframes tingle{0%,48%{opacity:0;transform:scale(.6)}"
-        "53%{opacity:1;transform:scale(1.25) rotate(-8deg)}58%{transform:scale(.92) rotate(5deg)}"
-        "63%{transform:scale(1.12) rotate(-3deg)}68%,84%{opacity:1;transform:scale(1)}"
-        "92%,100%{opacity:0;transform:scale(.8)}}"
-        ".jolt{transform-box:fill-box;transform-origin:center;animation:jolt 2.5s linear infinite}"
-        "@keyframes jolt{0%,50%,66%,100%{transform:translate(0,0) rotate(0)}"
-        "52%{transform:translate(-7px,4px) rotate(-1deg)}55%{transform:translate(7px,-4px) rotate(1deg)}"
-        "58%{transform:translate(-5px,2px) rotate(-.6deg)}61%{transform:translate(3px,-1px)}"
-        "64%{transform:translate(-1px,0)}}"
+        # the bolts pop in at 30% and stay up until ~90% of each 4s cycle
+        ".ss{transform-box:fill-box;transform-origin:center;opacity:0;animation:tingle 4s linear infinite}"
+        "@keyframes tingle{0%,30%{opacity:0;transform:scale(.6)}"
+        "34%{opacity:1;transform:scale(1.18) rotate(-6deg)}38%{transform:scale(.95) rotate(4deg)}"
+        "42%{transform:scale(1.1) rotate(-3deg)}46%,88%{opacity:1;transform:scale(1)}"
+        "94%,100%{opacity:0;transform:scale(.8)}}"
+        ".jolt{animation:jolt 4s linear infinite}"
+        "@keyframes jolt{0%,32%,42%,100%{transform:translate(0,0)}"
+        "34%{transform:translate(-3px,2px)}36%{transform:translate(3px,-2px)}38%{transform:translate(-2px,1px)}"
+        "40%{transform:translate(1px,0)}}"
         "</style>")
     return svg(W, H, out, defs)
 
