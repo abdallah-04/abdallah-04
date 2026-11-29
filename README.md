@@ -28,8 +28,12 @@
 </p>
 
 <img src="./assets/comic/h-contributions.svg" height="44" alt="Contributions"/>
+<br/><br/>
 
-<img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-comic.svg" width="100%" alt="Contribution graph"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/abdallah-04/abdallah-04/output/spider-web.svg" alt="Contribution graph"/>
+</picture>
 
 <img src="./assets/comic/divider.svg" width="100%"/>
 
