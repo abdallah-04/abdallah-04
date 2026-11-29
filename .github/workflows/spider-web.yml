@@ -32,6 +32,11 @@ jobs:
             python3 tools/static_graph.py "dist/$f.svg" "public/$f.svg"
           done
 
+      - name: Draw the comic version of the graph
+        run: |
+          python3 -m pip install --quiet fonttools
+          python3 tools/comic_graph.py dist/spider-web.svg public/spider-web-comic.svg
+
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

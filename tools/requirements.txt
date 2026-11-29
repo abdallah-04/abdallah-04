@@ -1,4 +1,4 @@
-# Only needed for tools/comic.py and tools/conan.py (banner.py and static_graph.py
+# Needed for tools/comic.py, tools/conan.py and tools/comic_graph.py (banner.py and static_graph.py
 # use plain Python):  pip install -r tools/requirements.txt
 fonttools
 numpy
