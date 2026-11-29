@@ -1,5 +1,6 @@
 """Generates the profile's pixel art: banner, intro caption boxes, section headers,
-divider and project cards.
+divider, project cards, the About file tab and the typed-out closing quote.
+Plain Python, no extra packages needed.
 
 Usage: python tools/banner.py assets
 """
