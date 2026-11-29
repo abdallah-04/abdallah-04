@@ -418,7 +418,7 @@ def card(title, desc, tags):
 
 def intro_captions(blocks):
     """Spider-Verse style narration boxes: yellow, outlined, a little tilted."""
-    w, fs, cw, lh = 820, 16, 10.2, 22
+    w, fs, cw, lh = 820, 16, 10.8, 22  # cw: generous per-letter width for bold caps
     font = "font-family=\"'Comic Sans MS','Comic Neue',ui-monospace,monospace\" font-weight=\"700\""
     layout = [(20, -1.5), (300, 1), (90, -1)]
     out, y = [], 14
@@ -491,7 +491,7 @@ def file_tab(name="ABDALLAH.JS", w=900, h=30):
 INTRO = [
     "Alright, let's do this one last time.",
     "My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student.",
-    "I build mobile and web apps with React Native, Next.js and NestJS, and I like solving hard problems.",
+    "I build mobile and web apps with React Native, Next.js and NestJS. Your friendly neighborhood software engineer.",
 ]
 
 

@@ -2,7 +2,7 @@
 
 <img src="./assets/comic/banner.svg" width="100%" alt="Comic-style Spider-Man mask with spider-sense, next to the name Abdallah Al-Mufleh"/>
 
-<img src="./assets/comic/intro.svg" width="100%" alt="Alright, let's do this one last time. My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student. I build mobile and web apps with React Native, Next.js and NestJS, and I like solving hard problems."/>
+<img src="./assets/comic/intro.svg" width="100%" alt="Alright, let's do this one last time. My name is Abdallah Al-Mufleh. I'm a software engineer and a 42 Amman student. I build mobile and web apps with React Native, Next.js and NestJS. Your friendly neighborhood software engineer."/>
 
 </div>
 
