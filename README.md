@@ -47,10 +47,4 @@
 
 <img src="./assets/comic/quote.svg" alt="With great power comes great responsibility."/>
 
-<p>
-<img src="./assets/comic/universes.svg" alt="Also in other universes:"/>
-<a href="https://github.com/abdallah-04/abdallah-04/blob/main/README-pixel.md"><img src="./assets/comic/universe-pixel.svg" alt="Pixel version"/></a>
-<a href="https://github.com/abdallah-04/abdallah-04/blob/main/README-conan.md"><img src="./assets/comic/universe-detective.svg" alt="Detective version"/></a>
-</p>
-
 </div>
