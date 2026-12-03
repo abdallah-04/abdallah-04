@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from banner import INTRO, PROJECTS, QUOTE, typewriter_css  # noqa: E402
+from banner import INTRO, PROJECTS, QUOTE, SPIDEY, typewriter_css  # noqa: E402
 from lettering import Lettering  # noqa: E402
 
 PAPER, INK, RED, BLUE, YELLOW = "#f3e6c4", "#141414", "#d6322f", "#2b5aa8", "#ffd23f"
@@ -275,6 +275,31 @@ def quote(s=QUOTE, size=22):
     return svg(w, h, out, defs=typewriter_css(len(s), cursor_x=[round(x + 2, 1) for x in xs]))
 
 
+def universe_label():
+    """'ALSO IN OTHER UNIVERSES:' caption for the footer that links to the other versions."""
+    parts, w, h = caption(["ALSO IN OTHER UNIVERSES:"], 4, 6, 20, -1.5)
+    return svg(int(w + 14), int(h + 16), parts)
+
+
+def universe_tag(kind):
+    """A small black tag for another version of the profile: 'pixel' or 'detective'."""
+    label = "PIXEL" if kind == "pixel" else "DETECTIVE"
+    size = 22
+    w = int(measure(label, size) + 74)
+    out = [f'<rect x="7" y="9" width="{w - 12}" height="40" fill="{INK}"/>',
+           f'<rect x="3" y="5" width="{w - 12}" height="40" fill="{INK}" stroke="{YELLOW}" stroke-width="3"/>']
+    if kind == "pixel":  # a tiny copy of the pixel-version Spider-Man
+        colors = {"R": RED, "B": BLUE, "W": "#fff", "G": "#ccc"}
+        p = 1.2
+        out += [f'<rect x="{12 + c * p:.1f}" y="{9 + r * p:.1f}" width="{p}" height="{p}" fill="{colors[ch]}"/>'
+                for r, row in enumerate(SPIDEY) for c, ch in enumerate(row) if ch in colors]
+    else:  # a magnifying glass for the detective version
+        out += ['<circle cx="24" cy="21" r="8" fill="none" stroke="#fff" stroke-width="3"/>',
+                '<path d="M30 27L37 34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>']
+    out.append(letters(label, 48, 34, size, YELLOW))
+    return svg(w, 54, out)
+
+
 def divider():
     # yellow zigzag inside an ink outline, so it shows on GitHub's light and dark pages
     W, H, mid = 900, 40, 450
@@ -296,7 +321,8 @@ if __name__ == "__main__":
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "assets/comic"
     os.makedirs(out_dir, exist_ok=True)
     files = {"banner.svg": banner(), "intro.svg": intro(INTRO), "about.svg": about_card(ABOUT),
-             "divider.svg": divider(), "quote.svg": quote()}
+             "divider.svg": divider(), "quote.svg": quote(), "universes.svg": universe_label(),
+             "universe-pixel.svg": universe_tag("pixel"), "universe-detective.svg": universe_tag("detective")}
     files.update({f"h-{h.lower()}.svg": header(h) for h in HEADERS})
     files.update({f"project-{slug}.svg": card(*p) for slug, p in PROJECTS.items()})
     for name, content in files.items():
