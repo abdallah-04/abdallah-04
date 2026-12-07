@@ -175,10 +175,10 @@ LOGO_COLORS = {"R": RED, "D": "#b3141a"}
 PROJECTS = {
     "rafeeq": ("RAFEEQ",
                "Educational platform connecting parents, teachers and schools for children with learning difficulties.",
-               "React Native · TypeScript · Strapi"),
+               "React Native · TypeScript"),
     "shellwereplit": ("SHELLWEREPLIT",
                       "A bash-like Unix shell in C: parsing, quotes, pipes, redirections, heredocs, builtins and signals.",
-                      "C · POSIX · Unix · 42 team project"),
+                      "C · POSIX · Unix"),
 }
 
 
