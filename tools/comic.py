@@ -240,11 +240,14 @@ def about_card(fields, name="ABDALLAH AL-MUFLEH"):
     out += action_lines(inner_w - 60, 28, 16, 4, 90, seed=11, width=(2, 6), opacity=.35)
     out.append("</g>")
     out.append(letters(f"SECRET FILE: {name}", 20, 40, 30, YELLOW, stroke=INK, stroke_w=5))
-    # a "TOP SECRET" stamp on the title bar
-    sx, sy = inner_w - 150, 12
-    out += [f'<g transform="rotate(-7 {sx + 60} {sy + 15})" opacity=".9">',
-            f'<rect x="{sx}" y="{sy}" width="122" height="30" fill="none" stroke="{PAPER}" stroke-width="3"/>',
-            letters("TOP SECRET", sx + 61, sy + 23, 20, PAPER, anchor="middle"), "</g>"]
+    # an "OPEN FULL CV" button on the title bar (the whole card links to the CV in the README)
+    sx, sy = inner_w - 196, 9
+    out += [f'<g transform="rotate(-3 {sx + 85} {sy + 17})">',
+            f'<rect x="{sx + 4}" y="{sy + 4}" width="168" height="34" fill="{INK}"/>',
+            f'<rect x="{sx}" y="{sy}" width="168" height="34" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>',
+            letters("OPEN FULL CV", sx + 74, sy + 25, 21, INK, anchor="middle"),
+            f'<path d="M{sx + 144} {sy + 10}L{sx + 157} {sy + 17}L{sx + 144} {sy + 24}Z" '
+            f'fill="{RED}" stroke="{INK}" stroke-width="1.5"/>', "</g>"]
     y = bar + 18
     for i, (label, lines) in enumerate(rows):
         rh = len(lines) * lh
