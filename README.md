@@ -8,7 +8,7 @@
 
 <img src="./assets/comic/h-about.svg" height="44" alt="About"/>
 
-<a href="https://drive.google.com/file/d/1BZK4fk_vQdnWeArgdbtvi4jwVEy8PJg_/view?usp=sharing"><img src="./assets/comic/about.svg" width="100%" alt="Secret file: role Software Engineer; school 42 Amman and B.Sc. Computer Science at Al-Balqa Applied University; work Full Stack Developer at Crown Prince Foundation; focus React Native, Next.js, NestJS, TypeScript, C and Linux system programming; backend Node.js, NestJS, Strapi, Firebase, PostgreSQL. Click to open the full CV."/></a>
+<a href="https://drive.google.com/file/d/18BglQS1KA9-JAc3UugYzdOex21CGvSxU/view?usp=sharing"><img src="./assets/comic/about.svg" width="100%" alt="Secret file: role Software Engineer; school 42 Amman and B.Sc. Computer Science at Al-Balqa Applied University; work Full Stack Developer at Crown Prince Foundation; focus React Native, Next.js, NestJS, TypeScript, C and Linux system programming; backend Node.js, NestJS, Strapi, Firebase, PostgreSQL. Click to open the full CV."/></a>
 
 <img src="./assets/comic/h-projects.svg" height="44" alt="Projects"/>
 
